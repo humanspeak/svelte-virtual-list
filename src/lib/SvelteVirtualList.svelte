@@ -210,12 +210,19 @@
         itemsClass, // Custom class for the items wrapper
         debugFunction, // Custom debug logging function
         bufferSize = 20, // Number of items to render outside visible area
+        id, // Base for the four structural DOM ids (undefined or blank = 'virtual-list')
         testId, // Base test ID for component elements (undefined = no data-testid attributes)
         onLoadMore, // Callback when more data needed (supports sync and async)
         loadMoreThreshold = 20, // Items from end to trigger load
         hasMore = true, // Set false when all data loaded
         onRangeChange // Public callback for visible-range / scroll-edge changes
     }: SvelteVirtualListProps<TItem> = $props()
+
+    // The ids exist only as hooks for consumers; nothing in this component
+    // reads them. A blank id falls back to the default base so the four
+    // ids stay what they have always been (issue #455).
+    const DEFAULT_ID_BASE = 'virtual-list'
+    const idBase = $derived(id?.trim() || DEFAULT_ID_BASE)
 
     let activeOrientation = $state(orientation)
     const axis = $derived(getAxisAdapter(activeOrientation))
@@ -1624,7 +1631,7 @@
     4. Items - Translated list of visible items
 -->
 <div
-    id="virtual-list-container"
+    id="{idBase}-container"
     {...testId ? { 'data-testid': `${testId}-container` } : {}}
     class={containerClass ?? 'virtual-list-container'}
     data-orientation={activeOrientation}
@@ -1634,7 +1641,7 @@
     <!-- Viewport handles scrolling. Focusable labeled region so keyboard
          users can operate the scroll area directly (issue #414). -->
     <div
-        id="virtual-list-viewport"
+        id="{idBase}-viewport"
         {...testId ? { 'data-testid': `${testId}-viewport` } : {}}
         class={viewportClass ?? 'virtual-list-viewport'}
         data-orientation={activeOrientation}
@@ -1649,7 +1656,7 @@
     >
         <!-- Content provides full scrollable height -->
         <div
-            id="virtual-list-content"
+            id="{idBase}-content"
             {...testId ? { 'data-testid': `${testId}-content` } : {}}
             class={contentClass ?? 'virtual-list-content'}
             data-orientation={activeOrientation}
@@ -1663,7 +1670,7 @@
             {/if}
             <!-- Items container is translated to show correct items -->
             <div
-                id="virtual-list-items"
+                id="{idBase}-items"
                 {...testId ? { 'data-testid': `${testId}-items` } : {}}
                 class={itemsClass ?? 'virtual-list-items'}
                 data-orientation={activeOrientation}
