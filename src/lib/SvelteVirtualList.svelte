@@ -172,6 +172,7 @@
     import {
         calculateKeyboardScrollTarget,
         calculateScrollTarget,
+        isHeldPastStart,
         resolveAnchorScrollTarget,
         resolveKeyedAnchorIndex
     } from '$lib/utils/scrollCalculation.js'
@@ -210,12 +211,19 @@
         itemsClass, // Custom class for the items wrapper
         debugFunction, // Custom debug logging function
         bufferSize = 20, // Number of items to render outside visible area
+        id, // Base for the four structural DOM ids (undefined or blank = 'virtual-list')
         testId, // Base test ID for component elements (undefined = no data-testid attributes)
         onLoadMore, // Callback when more data needed (supports sync and async)
         loadMoreThreshold = 20, // Items from end to trigger load
         hasMore = true, // Set false when all data loaded
         onRangeChange // Public callback for visible-range / scroll-edge changes
     }: SvelteVirtualListProps<TItem> = $props()
+
+    // The ids exist only as hooks for consumers; nothing in this component
+    // reads them. A blank id falls back to the default base so the four
+    // ids stay what they have always been (issue #455).
+    const DEFAULT_ID_BASE = 'virtual-list'
+    const idBase = $derived(id?.trim() || DEFAULT_ID_BASE)
 
     let activeOrientation = $state(orientation)
     const axis = $derived(getAxisAdapter(activeOrientation))
@@ -322,6 +330,9 @@
         orientationTransitioning = true
 
         try {
+            if (wheelHoldTimer !== null) clearTimeout(wheelHoldTimer)
+            wheelHoldTimer = null
+            heldScrollOffset = 0
             if (heightManager.viewportElement) oldAxis.setScrollOffset(heightManager.viewport, 0)
             heightManager.reset()
             heightManager.flushDerivedHeights()
@@ -376,10 +387,7 @@
                     )
                     const currentInset =
                         axis.getStart(anchorElement.getBoundingClientRect()) - viewportStart
-                    syncScrollTop(
-                        axis.getScrollOffset(heightManager.viewport) + currentInset - anchor.inset,
-                        true
-                    )
+                    syncScrollTop(readScrollOffset() + currentInset - anchor.inset, true)
                     stableFrames =
                         Math.abs(currentInset - anchor.inset) <= 0.5 ? stableFrames + 1 : 0
                     if (stableFrames >= 2) break
@@ -412,6 +420,28 @@
         }
     }
 
+    // Wheel hold.
+    //
+    // Engines that animate wheel input throw away the rest of the tick in
+    // flight when a script writes the scroll offset: measured in Linux
+    // WebKit, a list whose rows measure on the way up lost about 4% of the
+    // wheel's distance to its own anchor corrections. So while wheel input
+    // is active a correction is HELD instead of written. The list position
+    // moves on (`heightManager.scrollTop`), the element's offset does not,
+    // and the content is translated by the difference so the rows paint
+    // where the list says they are. The hold is written to the element when
+    // the wheel rests, when the element reaches the start, or when anything
+    // else writes the offset.
+    //
+    // `heldScrollOffset` is list position minus element offset.
+    const WHEEL_HOLD_MS = 150
+    let heldScrollOffset = $state(0)
+    let wheelHoldTimer: ReturnType<typeof setTimeout> | null = null
+
+    /** The list's scroll position: the element's offset plus the held part. */
+    const readScrollOffset = () =>
+        axis.getScrollOffset(heightManager.viewport) + untrack(() => heldScrollOffset)
+
     /**
      * Synchronizes the scroll position between the viewport element and internal state.
      *
@@ -425,9 +455,73 @@
     const syncScrollTop = (value: number, round = false) => {
         if (!heightManager.viewportElement) return
         const scrollValue = round ? Math.round(value) : value
+        // A direct write supersedes whatever the wheel hold was carrying:
+        // callers pass list positions, which already include the held part.
+        heldScrollOffset = 0
         axis.setScrollOffset(heightManager.viewport, scrollValue)
         heightManager.scrollTop = scrollValue
     }
+
+    /**
+     * Writes the held correction to the viewport and ends the hold, so the
+     * element's scroll offset is the list position again. Paints the same
+     * pixels: the content's hold transform and the scroll offset change
+     * together.
+     */
+    const flushHeldScroll = () => {
+        if (heldScrollOffset === 0 || !heightManager.viewportElement) return
+        const target = Math.round(clampValue(readScrollOffset(), 0, currentMaxScrollTop()))
+        syncScrollTop(target)
+        // Until Svelte removes the hold transform the scroll extent is still
+        // short by the held amount, so a write near the end can clamp. Write
+        // again once the extent is back, still before paint.
+        tick().then(() => {
+            if (!heightManager.viewportElement || programmaticScrollDepth > 0) return
+            if (heldScrollOffset !== 0 || heightManager.scrollTop !== target) return
+            if (Math.abs(axis.getScrollOffset(heightManager.viewport) - target) > 1) {
+                syncScrollTop(target)
+            }
+        })
+    }
+
+    const endWheelHold = () => {
+        if (wheelHoldTimer !== null) clearTimeout(wheelHoldTimer)
+        wheelHoldTimer = null
+        flushHeldScroll()
+    }
+
+    const extendWheelHold = () => {
+        if (wheelHoldTimer !== null) clearTimeout(wheelHoldTimer)
+        wheelHoldTimer = setTimeout(endWheelHold, WHEEL_HOLD_MS)
+    }
+
+    // A held list has run out of element to scroll before it ran out of
+    // rows (or the reverse). Wheel input that never pauses would park the
+    // reader there, so the hold is written early.
+    const flushHoldAtStart = () => {
+        if (!heightManager.viewportElement) return
+        if (isHeldPastStart(axis.getScrollOffset(heightManager.viewport), heldScrollOffset)) {
+            flushHeldScroll()
+        }
+    }
+
+    const handleWheel = () => {
+        extendWheelHold()
+        // At the start the element no longer moves, so no scroll event comes.
+        flushHoldAtStart()
+    }
+
+    $effect(() => {
+        const viewport = heightManager.viewportElement
+        if (!BROWSER || !viewport) return
+        // Passive: the hold only watches the wheel, it never cancels it.
+        viewport.addEventListener('wheel', handleWheel, { passive: true })
+        return () => {
+            viewport.removeEventListener('wheel', handleWheel)
+            if (wheelHoldTimer !== null) clearTimeout(wheelHoldTimer)
+            wheelHoldTimer = null
+        }
+    })
 
     /**
      * Keyboard scrolling for the focusable viewport (issue #414). Native
@@ -446,6 +540,8 @@
         // a reflow on every press.
         if (!axis.isScrollKey(event.key)) return
 
+        // The key math reads the element's own offset and extent.
+        endWheelHold()
         const viewport = heightManager.viewport
         const target = calculateKeyboardScrollTarget({
             key: event.key,
@@ -505,12 +601,10 @@
     let pendingAnchorCorrection: { kind: ViewportAnchor['kind']; applied: number } | null = null
     const hasPendingEndAnchor = () =>
         pendingAnchorCorrection?.kind === 'bottom' &&
-        Math.abs(axis.getScrollOffset(heightManager.viewport) - pendingAnchorCorrection.applied) <=
-            1
+        Math.abs(readScrollOffset() - pendingAnchorCorrection.applied) <= 1
 
     // Within a few px of the bottom — where a scroll-to-bottom lands.
-    const isPinnedToEnd = () =>
-        Math.abs(axis.getScrollOffset(heightManager.viewport) - currentMaxScrollTop()) <= 2
+    const isPinnedToEnd = () => Math.abs(readScrollOffset() - currentMaxScrollTop()) <= 2
 
     /** Index of the first rendered item at or below the viewport's top edge. */
     const findViewportAnchorIndex = (): number | null => {
@@ -569,7 +663,7 @@
         currentIndexes: ReadonlyMap<string | number, number>
     ): ViewportAnchor | null => {
         if (!canAnchorViewport()) return null
-        if (axis.getScrollOffset(heightManager.viewport) <= 0) return null
+        if (readScrollOffset() <= 0) return null
         if (!onLoadMore && (hasPendingEndAnchor() || isPinnedToEnd())) return { kind: 'bottom' }
         const anchorIndex = findViewportAnchorIndex()
         if (anchorIndex === null) return null
@@ -620,14 +714,23 @@
                             heightManager.getBlockSums()
                         )
                     },
-            axis.getScrollOffset(heightManager.viewport),
+            readScrollOffset(),
             currentMaxScrollTop()
         )
         if (target === null) return
+        // End-pinned corrections are written at once: the hold has no rows
+        // to show below the end, and following the end is the point.
+        if (anchor.kind !== 'bottom' && wheelHoldTimer !== null) {
+            pendingAnchorCorrection = null
+            heldScrollOffset = target - axis.getScrollOffset(heightManager.viewport)
+            heightManager.scrollTop = target
+            flushHoldAtStart()
+            return
+        }
         syncScrollTop(target, true)
         const correction = {
             kind: anchor.kind,
-            applied: axis.getScrollOffset(heightManager.viewport)
+            applied: readScrollOffset()
         }
         pendingAnchorCorrection = correction
         // Every restore supersedes its predecessor, including successful writes.
@@ -637,8 +740,7 @@
             if (pendingAnchorCorrection !== correction) return
             pendingAnchorCorrection = null
             if (!heightManager.viewportElement || !canAnchorViewport()) return
-            if (Math.abs(axis.getScrollOffset(heightManager.viewport) - correction.applied) > 1)
-                return
+            if (Math.abs(readScrollOffset() - correction.applied) > 1) return
             if (anchor.kind === 'bottom') {
                 syncScrollTop(currentMaxScrollTop(), true)
             } else if (Math.abs(correction.applied - target) > 1) {
@@ -657,7 +759,7 @@
         let anchor: ViewportAnchor | null = null
         if (!canAnchorViewport()) nonItemScrollRemainder = 0
         if (canAnchorViewport()) {
-            const offset = axis.getScrollOffset(heightManager.viewport)
+            const offset = readScrollOffset()
             if (offset <= 0) {
                 nonItemScrollRemainder = 0
                 anchor = { kind: 'physical', oldOffset: 0, newOffset: 0 }
@@ -706,7 +808,7 @@
                 anchor.newOffset === 0 &&
                 heightManager.viewportElement
             ) {
-                const offset = axis.getScrollOffset(heightManager.viewport)
+                const offset = readScrollOffset()
                 anchor.newOffset = Math.min(offset, currentMaxScrollTop()) - offset
             }
             restoreViewportAnchor(anchor)
@@ -1098,9 +1200,12 @@
      */
     const handleScroll = () => {
         if (!BROWSER || !heightManager.viewportElement) return
+        // A wheel tick can keep animating after its last wheel event.
+        if (wheelHoldTimer !== null) extendWheelHold()
 
         rafSchedule(() => {
-            const current = axis.getScrollOffset(heightManager.viewport)
+            flushHoldAtStart()
+            const current = readScrollOffset()
             heightManager.scrollTop = current
             // Update last processed scroll position for delta threshold optimization
             // Only update when we actually process a scroll (i.e., recalculate visible range)
@@ -1182,10 +1287,7 @@
             // our listener attached). Adopt the pre-existing offset so the
             // rendered window matches where the viewport actually sits
             // (issue #427).
-            if (
-                heightManager.viewportElement &&
-                axis.getScrollOffset(heightManager.viewport) !== heightManager.scrollTop
-            ) {
+            if (heightManager.viewportElement && readScrollOffset() !== heightManager.scrollTop) {
                 handleScroll()
             }
 
@@ -1337,6 +1439,9 @@
         // Suspend anchor preservation while this scroll animates — a
         // scrollTop write would cancel the smooth scroll mid-flight.
         pendingAnchorCorrection = null
+        // The command takes over from the wheel: write the hold first so the
+        // scroll starts from, and lands in, the element's own coordinates.
+        endWheelHold()
         programmaticScrollDepth++
 
         // `auto` follows the viewport's computed `scroll-behavior`; use
@@ -1519,7 +1624,7 @@
                     itemsLength: items.length,
                     calculatedItemHeight: heightManager.averageHeight,
                     height,
-                    scrollTop: axis.getScrollOffset(heightManager.viewport),
+                    scrollTop: readScrollOffset(),
                     firstVisibleIndex: correctedRange.start,
                     lastVisibleIndex: correctedRange.end,
                     heightCache: heightManager.getHeightCache(),
@@ -1529,7 +1634,7 @@
                 })
                 if (
                     correctedTarget !== null &&
-                    Math.abs(correctedTarget - axis.getScrollOffset(heightManager.viewport)) > 1
+                    Math.abs(correctedTarget - readScrollOffset()) > 1
                 ) {
                     syncScrollTop(correctedTarget, true)
                     await tick()
@@ -1576,12 +1681,12 @@
             }
             const target = Math.round(clampValue(offset, 0, currentMaxScrollTop()))
             const finishAfterMeasurement = async () => {
-                const settledOffset = axis.getScrollOffset(heightManager.viewport)
+                const settledOffset = readScrollOffset()
                 await tick()
                 await nextFrame()
                 await nextFrame()
                 if (!signal.aborted && heightManager.viewportElement) {
-                    const currentOffset = axis.getScrollOffset(heightManager.viewport)
+                    const currentOffset = readScrollOffset()
                     const correctedTarget = Math.round(clampValue(offset, 0, currentMaxScrollTop()))
                     if (shouldReassertScrollOffset(settledOffset, currentOffset, correctedTarget)) {
                         syncScrollTop(correctedTarget, true)
@@ -1624,7 +1729,7 @@
     4. Items - Translated list of visible items
 -->
 <div
-    id="virtual-list-container"
+    id="{idBase}-container"
     {...testId ? { 'data-testid': `${testId}-container` } : {}}
     class={containerClass ?? 'virtual-list-container'}
     data-orientation={activeOrientation}
@@ -1634,7 +1739,7 @@
     <!-- Viewport handles scrolling. Focusable labeled region so keyboard
          users can operate the scroll area directly (issue #414). -->
     <div
-        id="virtual-list-viewport"
+        id="{idBase}-viewport"
         {...testId ? { 'data-testid': `${testId}-viewport` } : {}}
         class={viewportClass ?? 'virtual-list-viewport'}
         data-orientation={activeOrientation}
@@ -1649,12 +1754,13 @@
     >
         <!-- Content provides full scrollable height -->
         <div
-            id="virtual-list-content"
+            id="{idBase}-content"
             {...testId ? { 'data-testid': `${testId}-content` } : {}}
             class={contentClass ?? 'virtual-list-content'}
             data-orientation={activeOrientation}
             data-svl-content
             style={axis.contentSizeStyle(contentHeight)}
+            style:transform={heldScrollOffset ? axis.transform(-heldScrollOffset) : null}
         >
             {#if header}
                 <div data-svl-header data-orientation={activeOrientation} bind:this={headerElement}>
@@ -1663,7 +1769,7 @@
             {/if}
             <!-- Items container is translated to show correct items -->
             <div
-                id="virtual-list-items"
+                id="{idBase}-items"
                 {...testId ? { 'data-testid': `${testId}-items` } : {}}
                 class={itemsClass ?? 'virtual-list-items'}
                 data-orientation={activeOrientation}

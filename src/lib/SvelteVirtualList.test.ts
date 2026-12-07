@@ -1006,4 +1006,114 @@ describe('SvelteVirtualList Component', () => {
             expect(viewport.getAttribute('aria-label')).toBe('Search results')
         })
     })
+
+    describe('DOM ids (issue #455)', () => {
+        const PARTS = ['container', 'viewport', 'content', 'items'] as const
+
+        /**
+         * Asserts that each structural element, found by its test id, carries
+         * the DOM id `{base}-{part}`.
+         *
+         * @param testId - The `testId` prop the list was rendered with.
+         * @param base - The expected id base.
+         */
+        const expectIds = async (testId: string, base: string) => {
+            for (const part of PARTS) {
+                const el = await screen.findByTestId(`${testId}-${part}`)
+                expect(el).toHaveAttribute('id', `${base}-${part}`)
+            }
+        }
+
+        test('keeps the default ids when no id prop is given', async () => {
+            render(TestWrapper, {
+                props: {
+                    testId: 'x',
+                    items: createMockItems(5)
+                }
+            })
+
+            await vi.runAllTimersAsync()
+
+            await expectIds('x', 'virtual-list')
+        })
+
+        test('derives the four ids from the id prop', async () => {
+            render(TestWrapper, {
+                props: {
+                    testId: 'x',
+                    id: 'alpha',
+                    items: createMockItems(5)
+                }
+            })
+
+            await vi.runAllTimersAsync()
+
+            await expectIds('x', 'alpha')
+        })
+
+        test('falls back to the default ids for a blank id prop', async () => {
+            for (const blank of ['', '   ']) {
+                const { unmount } = render(TestWrapper, {
+                    props: {
+                        testId: 'x',
+                        id: blank,
+                        items: createMockItems(5)
+                    }
+                })
+
+                await vi.runAllTimersAsync()
+
+                await expectIds('x', 'virtual-list')
+                unmount()
+            }
+        })
+
+        test('two lists with their own id props share no id', async () => {
+            render(TestWrapper, {
+                props: {
+                    testId: 'first',
+                    id: 'alpha',
+                    items: createMockItems(5)
+                }
+            })
+            render(TestWrapper, {
+                props: {
+                    testId: 'second',
+                    id: 'beta',
+                    items: createMockItems(5)
+                }
+            })
+
+            await vi.runAllTimersAsync()
+
+            const ids = Array.from(document.body.querySelectorAll<HTMLElement>('[id]')).map(
+                (el) => el.id
+            )
+            expect(ids.length).toBeGreaterThan(0)
+            expect(new Set(ids).size).toBe(ids.length)
+        })
+
+        test('updates the ids when the id prop changes at runtime', async () => {
+            const items = createMockItems(5)
+            const { rerender } = render(TestWrapper, {
+                props: {
+                    testId: 'x',
+                    id: 'alpha',
+                    items
+                }
+            })
+
+            await vi.runAllTimersAsync()
+
+            await rerender({
+                testId: 'x',
+                id: 'beta',
+                items
+            })
+            await vi.runAllTimersAsync()
+            await tick()
+
+            expect(screen.getByTestId('x-viewport')).toHaveAttribute('id', 'beta-viewport')
+        })
+    })
 })

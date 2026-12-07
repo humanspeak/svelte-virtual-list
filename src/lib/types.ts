@@ -67,6 +67,14 @@ export type SvelteVirtualListProps<TItem = any> = {
     /** Always-mounted, measured content after the rows; scrolls with the list. */
     footer?: Snippet
     /**
+     * Base for the DOM `id` attributes of the four structural elements:
+     * `{id}-container`, `{id}-viewport`, `{id}-content` and `{id}-items`.
+     * Give each list on a page its own `id` so the ids stay unique. A missing
+     * or blank value keeps the default base.
+     * @default 'virtual-list'
+     */
+    id?: string
+    /**
      * Base test ID for component elements to facilitate testing.
      */
     testId?: string

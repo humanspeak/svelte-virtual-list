@@ -45,6 +45,7 @@ type SvelteVirtualListProps<TItem = any> = {
     viewportClass?: string
     contentClass?: string
     itemsClass?: string
+    id?: string
     testId?: string
     onLoadMore?: () => void | Promise<void>
     loadMoreThreshold?: number

@@ -6,6 +6,7 @@ import {
     alignVisibleToNearestEdge,
     calculateKeyboardScrollTarget,
     calculateScrollTarget,
+    isHeldPastStart,
     isKeyboardScrollKey,
     resolveAnchorScrollTarget,
     resolveKeyedAnchorIndex
@@ -846,5 +847,27 @@ describe('non-item leading content', () => {
     })
     it('keeps a physically visible nearest target still', () => {
         expect(calculateScrollTarget({ ...params, scrollTop: 100, align: 'nearest' })).toBeNull()
+    })
+})
+
+describe('isHeldPastStart', () => {
+    it('is false when nothing is held, wherever the element is', () => {
+        expect(isHeldPastStart(0, 0)).toBe(false)
+        expect(isHeldPastStart(500, 0)).toBe(false)
+    })
+
+    it('is false while both the element and the list are past the start', () => {
+        expect(isHeldPastStart(500, 120)).toBe(false)
+        expect(isHeldPastStart(500, -120)).toBe(false)
+    })
+
+    it('is true when the element reaches 0 with rows still held above', () => {
+        expect(isHeldPastStart(0, 120)).toBe(true)
+    })
+
+    it('is true when the list reaches its first row before the element does', () => {
+        expect(isHeldPastStart(120, -120)).toBe(true)
+        expect(isHeldPastStart(80, -120)).toBe(true)
+        expect(isHeldPastStart(121, -120)).toBe(false)
     })
 })

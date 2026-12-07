@@ -142,6 +142,25 @@ defaultEstimatedItemHeight?: number
 // Default: 40
 ```
 
+### id
+
+Base for the DOM `id` attributes of the list's four structural elements.
+
+```typescript
+id?: string
+```
+
+- **Default**: `'virtual-list'`
+
+The component renders these ids:
+
+- `{id}-container`
+- `{id}-viewport`
+- `{id}-content`
+- `{id}-items`
+
+Ids must be unique in a document. When a page has more than one list, give each its own `id`. A missing or blank value uses the default, so a single list keeps the ids `virtual-list-container`, `virtual-list-viewport`, `virtual-list-content` and `virtual-list-items`.
+
 ## Infinite Scroll Props
 
 ### onLoadMore

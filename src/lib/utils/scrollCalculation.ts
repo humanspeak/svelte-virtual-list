@@ -185,6 +185,22 @@ export const resolveAnchorScrollTarget = (
 }
 
 /**
+ * Tells whether a wheel hold has reached the start of the scroll element.
+ *
+ * Under a hold the list position is the element's offset plus the held
+ * amount. With a positive hold the element reaches offset 0 while rows remain
+ * above; with a negative one the list reaches its first row while the element
+ * still has room. Either way the reader cannot go further until the hold is
+ * written.
+ *
+ * @param elementOffset The scroll element's own offset.
+ * @param heldOffset List position minus element offset; 0 when nothing is held.
+ * @returns True when a hold exists and either position is at or before 0.
+ */
+export const isHeldPastStart = (elementOffset: number, heldOffset: number): boolean =>
+    heldOffset !== 0 && Math.min(elementOffset, elementOffset + heldOffset) <= 0
+
+/**
  * Resolves where a keyed mutation (prepend, trim, insert, reorder) moved the
  * viewport anchor's slot: the anchor's new index when its key survived, else
  * the slot its neighbours closed around — the next surviving item takes the
