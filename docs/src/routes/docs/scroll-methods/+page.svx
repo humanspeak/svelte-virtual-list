@@ -220,3 +220,12 @@ import type {
     SvelteVirtualListScrollAlign
 } from '@humanspeak/svelte-virtual-list'
 ```
+
+## See also
+
+- [Methods API Reference](/docs/api/methods) — complete signatures for `scroll()`, `scrollToOffset()`, `scrollToTop()`, and `scrollToBottom()`
+- [Types Reference](/docs/api/types) — `SvelteVirtualListScrollOptions` and `SvelteVirtualListScrollAlign`
+- [Scroll to Item Example](/examples/scroll-to-item) — interactive demo with alignment controls
+- [Headers & Footers Example](/examples/header-footer) — how raw offsets and index alignments treat header and footer snippets
+- [Horizontal & Responsive Lists](/docs/horizontal) — axis-neutral `start` and `end` scroll targets
+- [Keyboard & Accessibility](/docs/accessibility) — keyboard shortcuts alongside programmatic scrolling

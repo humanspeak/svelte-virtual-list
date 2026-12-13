@@ -28,14 +28,15 @@ New project? Start with the [installation guide](/docs/install) for requirements
 
 ## Features
 
-- **Dynamic item height handling** - no fixed height required
-- **Automatic resize handling** for dynamic content
-- **TypeScript support** with full type safety
-- **SSR compatible** with hydration support
-- **Svelte 5 runes and snippets** support
-- **Programmatic scrolling** with the `scroll` method
-- **Infinite scroll** support with `onLoadMore`
-- **Memory-optimized** for 10k+ items
+- **[Variable item heights](/docs/variable-heights)** — measured automatically with no fixed height required
+- **[Horizontal & responsive layouts](/docs/horizontal)** — switch between vertical and horizontal axes at runtime
+- **[TypeScript support](/docs/api/types)** — full generic inference and exported option types
+- **[SSR support](/docs/ssr)** — SvelteKit server rendering with clean client hydration
+- **[Keyboard & accessibility](/docs/accessibility)** — focusable labeled region with cross-browser scroll keys
+- **[Programmatic scrolling](/docs/scroll-methods)** — index and pixel-offset control via the [methods API](/docs/api/methods)
+- **[Infinite scroll](/docs/infinite-scroll)** — load pages on demand with `onLoadMore`
+- **[Debug mode](/docs/debug)** — live viewport stats and measurement inspection
+- **Memory-optimized** — renders only visible rows plus buffer for 10k+ items
 
 ## Installation
 
@@ -103,6 +104,14 @@ One of the key features is automatic handling of variable item heights. Items ar
 
 ## Learn More
 
-- [Scroll Methods](/docs/scroll-methods) - Programmatic scrolling API
-- [Infinite Scroll](/docs/infinite-scroll) - Loading data on demand
-- [Convex Integration](/docs/convex) - Real-time data with Convex
+- [Props Reference](/docs/api/props) — all configuration, styling, and loading props
+- [Methods Reference](/docs/api/methods) & [Events & Callbacks](/docs/api/events) — imperative scrolling and load callbacks
+- [Scroll Methods](/docs/scroll-methods) — programmatic scrolling patterns and alignment
+- [Infinite Scroll](/docs/infinite-scroll) — loading data on demand
+- [Convex Integration](/docs/convex) & [Cursor Pagination with Convex (Blog)](/blog/cursor-pagination-infinite-scroll-convex-svelte) — real-time feeds with cursor pagination
+- [Compare Virtualizers](/compare) — side-by-side comparisons against TanStack Virtual, virtua, and other Svelte lists
+
+## Building a Chat UI or Data Table?
+
+- Building a chat or LLM interface that needs bottom gravity, follow-bottom during streaming, and anchored history prepends? Use [@humanspeak/svelte-virtual-chat](https://virtualchat.svelte.page), purpose-built for Svelte 5 conversation timelines.
+- Building a structured data table with sorting, filtering, column visibility, or pagination? Pair your UI with [@humanspeak/svelte-headless-table](https://table.svelte.page).

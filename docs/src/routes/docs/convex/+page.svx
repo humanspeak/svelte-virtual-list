@@ -262,7 +262,7 @@ export const listPaginated = query({
 
 ### Server-Side Data Loading (SSR)
 
-For SSR, use `ConvexHttpClient` since `convex-svelte` only works on the client:
+For SSR (see [SSR Support](/docs/ssr)), use `ConvexHttpClient` since `convex-svelte` only works on the client:
 
 ```typescript
 // +page.server.ts

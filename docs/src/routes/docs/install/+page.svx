@@ -25,7 +25,7 @@ Install **@humanspeak/svelte-virtual-list** in a Svelte 5 project:
 npm install @humanspeak/svelte-virtual-list
 ```
 
-The package has zero runtime dependencies, includes TypeScript definitions, and supports SvelteKit SSR.
+The package has zero runtime dependencies, includes [TypeScript types](/docs/api/types), and supports [SvelteKit SSR](/docs/ssr).
 
 ## Other package managers
 
@@ -53,4 +53,4 @@ yarn add @humanspeak/svelte-virtual-list
 </VirtualList>
 ```
 
-Next, open the [basic list example](/examples/basic-list) or continue to the [props reference](/docs/api/props).
+Next, open the [basic list example](/examples/basic-list), explore the [props reference](/docs/api/props), check [keyboard & accessibility](/docs/accessibility) and [horizontal & responsive layouts](/docs/horizontal), or [compare virtualizers](/compare).

@@ -155,3 +155,11 @@ Convenience method to scroll to the end.
 ```typescript
 await listRef.scrollToBottom()
 ```
+
+## See also
+
+- [Scroll Methods Guide](/docs/scroll-methods) — recipes for jumping to indices, centering items, and restoring saved offsets
+- [Types Reference](/docs/api/types) — `SvelteVirtualListScrollOptions` and `SvelteVirtualListScrollAlign` definitions
+- [Horizontal & Responsive Lists](/docs/horizontal) — axis-neutral `start` and `end` scroll alignments
+- [Keyboard & Accessibility](/docs/accessibility) — built-in keyboard scroll handling alongside imperative scrolling
+- [Scroll to Item Example](/examples/scroll-to-item) — interactive demo of `scroll()` alignments and smooth scrolling

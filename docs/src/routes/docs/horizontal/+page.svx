@@ -12,7 +12,7 @@ description: "Build static and breakpoint-driven horizontal virtual lists while 
 
 Set `orientation="horizontal"` for an LTR horizontal list. The same prop can change at runtime: the component clears measurements from the old axis and restores the same keyed item at its logical viewport position.
 
-<Example file="horizontal/demos/Default.svelte" title="Horizontal and responsive orientation">
+<Example file="horizontal/demos/Default.svelte" exampleUrl="/examples/horizontal" title="Horizontal and responsive orientation">
   <ResponsiveHorizontalExample />
 </Example>
 
@@ -50,3 +50,11 @@ Set `orientation="horizontal"` for an LTR horizontal list. The same prop can cha
 When a horizontal viewport is focused, Left/Right move by 40px, Home/End go to the logical edges, and Page Up/Page Down plus Space/Shift+Space move by one viewport page with a 40px overlap. Up/Down remain available to the page and interactive descendants keep their native key behavior.
 
 Horizontal mode is LTR-only in this release. RTL normalization is not yet supported.
+
+## See also
+
+- [Horizontal & Responsive Example](/examples/horizontal) — interactive 10,000-item axis-switching demo
+- [Props Reference](/docs/api/props) — `orientation`, `itemKey`, and `defaultEstimatedItemSize`
+- [Scroll Methods](/docs/scroll-methods) — axis-neutral `scroll()` alignments and `scrollToOffset()`
+- [Keyboard & Accessibility](/docs/accessibility) — focusable viewport and keyboard scroll behavior
+- [Compare Virtualizers](/compare) — compare horizontal support against other Svelte virtual list libraries

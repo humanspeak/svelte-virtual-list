@@ -136,3 +136,12 @@ debugFunction?: (info: SvelteVirtualListDebugInfo) => void
 | `atTop` | `boolean` | Scrolled to top |
 | `atBottom` | `boolean` | Scrolled to bottom |
 | `totalHeight` | `number` | Total content height |
+
+## See also
+
+- [Infinite Scroll Guide](/docs/infinite-scroll) — loading states, error retries, and cursor pagination
+- [Debug Mode](/docs/debug) — visual overlay and `PUBLIC_SVELTE_VIRTUAL_LIST_DEBUG` setup
+- [Types Reference](/docs/api/types) — `SvelteVirtualListDebugInfo` type definition
+- [Props Reference](/docs/api/props) — `hasMore`, `loadMoreThreshold`, and `itemKey` options
+- [Infinite Scroll Example](/examples/infinite-scroll) — interactive pagination demo
+- [Cursor Pagination with Convex (Blog)](/blog/cursor-pagination-infinite-scroll-convex-svelte) — real-time cursor pagination architecture

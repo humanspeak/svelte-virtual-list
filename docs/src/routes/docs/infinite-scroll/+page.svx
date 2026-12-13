@@ -192,4 +192,8 @@ For APIs that use cursor-based pagination:
 
 For real-world integrations with backend services:
 
-- [Infinite Scroll with Convex](/docs/convex) - Real-time data + pagination with Convex backend
+- [Infinite Scroll with Convex](/docs/convex) — real-time data + pagination with Convex backend
+- [Cursor Pagination with Convex (Blog)](/blog/cursor-pagination-infinite-scroll-convex-svelte) — why cursor pagination beats offset pagination for live feeds
+- [Events & Callbacks](/docs/api/events) — `onLoadMore` empty-page handling and `itemKey` guidance
+- [Props Reference](/docs/api/props) — `hasMore`, `loadMoreThreshold`, and `itemKey`
+- [Infinite Scroll Example](/examples/infinite-scroll) — interactive pagination demo

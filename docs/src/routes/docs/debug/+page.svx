@@ -90,3 +90,11 @@ Capture debug info programmatically:
 ## Visual Overlay
 
 When `debug={true}`, a visual overlay displays real-time stats in the corner of the viewport.
+
+## See also
+
+- [Events & Callbacks](/docs/api/events) — full `debugFunction` callback reference
+- [Types Reference](/docs/api/types) — `SvelteVirtualListDebugInfo` fields and types
+- [Variable Heights](/docs/variable-heights) — how `processedItems` and `averageItemHeight` evolve as rows measure
+- [Props Reference](/docs/api/props) — `debug`, `debugFunction`, and `testId` options
+- [Basic List Example](/examples/basic-list) — view live virtualization stats in action

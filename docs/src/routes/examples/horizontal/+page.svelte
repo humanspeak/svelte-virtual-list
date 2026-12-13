@@ -30,7 +30,7 @@
             tag: 'ORIENTATION',
             title: { prefix: 'horizontal ', accent: 'by default', end: '.' },
             description:
-                'The first render is visibly horizontal. Switch to vertical, or choose auto to let the list change axes at the 640px breakpoint while preserving the keyed viewport anchor.',
+                'The first render is visibly horizontal. Switch to vertical, or choose auto to let the list change axes at the 640px breakpoint while preserving the keyed viewport anchor. Read the [horizontal & responsive guide](/docs/horizontal) for sizing and keyboard details.',
             snippet: demo,
             codeSnippet: code,
             barCells: [

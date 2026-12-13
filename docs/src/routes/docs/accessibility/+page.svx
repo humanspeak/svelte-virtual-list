@@ -91,3 +91,11 @@ div.my-viewport:focus-visible {
     outline-offset: -2px; /* keep it inset — outside outlines get clipped */
 }
 ```
+
+## See also
+
+- [Props Reference](/docs/api/props) — `viewportLabel`, `viewportClass`, and unique `id` configuration
+- [Horizontal & Responsive Lists](/docs/horizontal) — Left/Right and PageUp/PageDown keys in horizontal mode
+- [Scroll Methods](/docs/scroll-methods) — programmatic scrolling for jump links and search results
+- [Basic List Example](/examples/basic-list) — try keyboard navigation in a 10,000-item list
+- [Compare Virtualizers](/compare) — see how accessibility and features compare across Svelte virtual lists

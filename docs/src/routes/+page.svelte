@@ -354,7 +354,7 @@
                 <div class="cta-row">
                     <a class="pri" href="/docs">get started ↗</a>
                     <a href="/docs/api/props">api reference</a>
-                    <a href="/examples">examples</a>
+                    <a href="/examples">live virtual list examples</a>
                     <a href="/compare">compare</a>
                     <a href="/blog">blog</a>
                     <MotionButton

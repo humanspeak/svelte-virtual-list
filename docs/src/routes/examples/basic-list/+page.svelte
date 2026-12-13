@@ -40,7 +40,7 @@
             tag: 'FIXED ROWS',
             title: { prefix: 'basic ', accent: 'virtual list', end: '.' },
             description:
-                'Pass an array to `<VirtualList>` and render each item with a Svelte 5 snippet. The component keeps the DOM small even with 10,000 records.',
+                'Pass an array to `<VirtualList>` and render each item with a Svelte 5 snippet. The component keeps the DOM small even with 10,000 records. Read the [get started guide](/docs) or [props reference](/docs/api/props) for setup details.',
             snippet: demo,
             codeSnippet: code,
             barCells: [

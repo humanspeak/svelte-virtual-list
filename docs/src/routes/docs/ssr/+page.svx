@@ -71,6 +71,14 @@ export async function load() {
 
 ## Performance Tips
 
-1. **Provide realistic height estimates**: Set `defaultEstimatedItemHeight` close to actual item heights
-2. **Limit initial items**: Fetch a reasonable first page (50-100 items)
+1. **Provide realistic height estimates**: Set `defaultEstimatedItemHeight` (or `defaultEstimatedItemSize`) close to actual item heights — see [Variable Heights](/docs/variable-heights)
+2. **Limit initial items**: Fetch a reasonable first page (50-100 items) and load more with [Infinite Scroll](/docs/infinite-scroll)
 3. **Use streaming**: For large datasets, consider SvelteKit's streaming features
+
+## See also
+
+- [Installation Guide](/docs/install) — Svelte 5 requirements and quick setup
+- [Props Reference](/docs/api/props) — `defaultEstimatedItemSize`, `bufferSize`, and `itemKey`
+- [Convex Integration](/docs/convex) — SvelteKit SSR with `ConvexHttpClient` and live client hydration
+- [Cursor Pagination with Convex (Blog)](/blog/cursor-pagination-infinite-scroll-convex-svelte) — end-to-end SSR + real-time infinite scroll pattern
+- [Compare Virtualizers](/compare) — see how SSR support compares across Svelte virtualizers

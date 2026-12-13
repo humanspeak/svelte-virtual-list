@@ -30,7 +30,7 @@
             tag: 'PAGINATION',
             title: { prefix: 'load ', accent: 'on demand', end: '.' },
             description:
-                '`onLoadMore`, `hasMore`, and `loadMoreThreshold` cover the common feed pattern without rendering pages the user has not reached yet.',
+                '`onLoadMore`, `hasMore`, and `loadMoreThreshold` cover the common feed pattern without rendering pages the user has not reached yet. Read the [infinite scroll guide](/docs/infinite-scroll) or [events API](/docs/api/events) for error handling and cursor pagination.',
             snippet: demo,
             codeSnippet: code,
             barCells: [
