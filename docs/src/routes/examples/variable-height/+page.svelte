@@ -30,7 +30,7 @@
             tag: 'MEASUREMENT',
             title: { prefix: 'dynamic ', accent: 'heights', end: '.' },
             description:
-                'Rows can grow after initial render. The list observes item heights, updates offsets, and preserves scroll behavior as content expands.',
+                'Rows can grow after initial render. The list observes item heights, updates offsets, and preserves scroll behavior as content expands. Read the [variable heights guide](/docs/variable-heights) for measurement and estimation details.',
             snippet: demo,
             codeSnippet: code,
             barCells: [

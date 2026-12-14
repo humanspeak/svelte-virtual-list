@@ -120,3 +120,11 @@ The component accepts a generic type for items:
     {/snippet}
 </VirtualList>
 ```
+
+## See also
+
+- [Props Reference](/docs/api/props) — full documentation for every `SvelteVirtualListProps` field
+- [Methods Reference](/docs/api/methods) — `scroll()` and `scrollToOffset()` signatures
+- [Events & Callbacks](/docs/api/events) — `onLoadMore` and `debugFunction` usage
+- [Debug Mode](/docs/debug) — inspect live `SvelteVirtualListDebugInfo` metrics
+- [Installation Guide](/docs/install) — package setup and first typed list

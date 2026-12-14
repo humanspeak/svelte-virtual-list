@@ -30,7 +30,7 @@
             tag: 'METHODS',
             title: { prefix: 'imperative ', accent: 'scrolling', end: '.' },
             description:
-                'Bind the list instance and call `scroll({ index, align, smoothScroll })` for keyboard navigation, search results, or deep links into large datasets.',
+                'Bind the list instance and call `scroll({ index, align, smoothScroll })` for keyboard navigation, search results, or deep links into large datasets. See the [scroll methods guide](/docs/scroll-methods) and [methods API](/docs/api/methods) for alignment and offset options.',
             snippet: demo,
             codeSnippet: code,
             barCells: [

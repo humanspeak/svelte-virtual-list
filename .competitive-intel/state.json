@@ -1,27 +1,34 @@
 {
     "project": "@humanspeak/svelte-virtual-list",
-    "last_run": "2026-12-06",
+    "last_run": "2026-12-10",
     "run_type": "delta",
     "snapshot": {
-        "fetched_at": "2026-12-06T06:00:53Z",
+        "fetched_at": "2026-12-10T06:00:35Z",
         "project": "@humanspeak/svelte-virtual-list",
         "self": {
             "npm": "@humanspeak/svelte-virtual-list",
             "repo": "humanspeak/svelte-virtual-list",
-            "latest_version": "0.5.15",
-            "last_publish": "2026-10-06",
+            "latest_version": "0.5.16",
+            "last_publish": "2026-12-07",
             "first_publish": "2025-01-04",
-            "weekly_downloads": 6401,
+            "weekly_downloads": 6249,
             "peer_deps": {
                 "svelte": "^5.0.0"
             },
             "svelte_peer": "^5.0.0",
             "error": null,
-            "stars": 109,
+            "stars": 108,
             "archived": false,
-            "pushed_at": "2026-11-12",
-            "last_release": "2026-10-06",
+            "pushed_at": "2026-12-07",
+            "last_release": "2026-12-07",
             "recent_releases": [
+                {
+                    "version": "v0.5.16",
+                    "date": "2026-12-07",
+                    "notes": "Changes in this Release\nfeat: add an id prop for configurable DOM ids\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-virtual-list/pull/457)",
+                    "notes_truncated": false,
+                    "url": "https://github.com/humanspeak/svelte-virtual-list/releases/tag/v0.5.16"
+                },
                 {
                     "version": "v0.5.15",
                     "date": "2026-10-06",
@@ -119,13 +126,6 @@
                     "notes": "Changes in this Release\nbuild(docs): refresh docs-kit generation flow\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-virtual-list/pull/400)",
                     "notes_truncated": false,
                     "url": "https://github.com/humanspeak/svelte-virtual-list/releases/tag/v0.5.2"
-                },
-                {
-                    "version": "v0.5.1",
-                    "date": "2026-05-28",
-                    "notes": "Changes in this Release\nfix(ci): always run release cleanup on failure\n\nFor more details, see the [Pull Request](https://github.com/humanspeak/svelte-virtual-list/pull/397)",
-                    "notes_truncated": false,
-                    "url": "https://github.com/humanspeak/svelte-virtual-list/releases/tag/v0.5.1"
                 }
             ]
         },
@@ -134,20 +134,76 @@
             {
                 "npm": "@tanstack/svelte-virtual",
                 "repo": "TanStack/virtual",
-                "latest_version": "3.13.58",
-                "last_publish": "2026-12-03",
+                "latest_version": "3.13.59",
+                "last_publish": "2026-12-09",
                 "first_publish": "2022-07-19",
-                "weekly_downloads": 236610,
+                "weekly_downloads": 266333,
                 "peer_deps": {
                     "svelte": "^3.48.0 || ^4.0.0 || ^5.0.0"
                 },
                 "svelte_peer": "^3.48.0 || ^4.0.0 || ^5.0.0",
                 "error": null,
-                "stars": 7230,
+                "stars": 7232,
                 "archived": false,
-                "pushed_at": "2026-12-03",
-                "last_release": "2026-12-03",
+                "pushed_at": "2026-12-10",
+                "last_release": "2026-12-09",
                 "recent_releases": [
+                    {
+                        "version": "@tanstack/vue-virtual@3.13.59",
+                        "date": "2026-12-09",
+                        "notes": "### Patch Changes\n\n-   [#1429](https://github.com/TanStack/virtual/pull/1429) [`b5d5bf5`](https://github.com/TanStack/virtual/commit/b5d5bf53f74b1127e9741b0fae868ac7238786ed) - Support `isRtl` on horizontal window virtualizers. In a `dir=\"rtl\"` document `window.scrollX` is 0 at the start and negative towards the end, like an RTL element's `scrollLeft`, but the window was read and written as is: scrolling never advanced the range and `scrollToIndex`, `scrollToOffset` and `scrollBy` were clamped to the start. The window offset is now negated under `isRtl`, as for elements, and so is the `window.",
+                        "notes_truncated": true,
+                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/vue-virtual%403.13.59"
+                    },
+                    {
+                        "version": "@tanstack/virtual-core@3.19.18",
+                        "date": "2026-12-09",
+                        "notes": "### Patch Changes\n\n-   [#1426](https://github.com/TanStack/virtual/pull/1426) [`f0e4273`](https://github.com/TanStack/virtual/commit/f0e4273c94555a2a7f7b5491583ac43ce8b05177) - `scrollToIndex` with `align: 'auto'` now shows the start of an item larger than the viewport, like `scrollIntoView({ block: 'nearest' })`, and doesn't move when the item already fills the viewport. Before, it aligned the end of the item to the bottom of the viewport, so its top was out of view.\n\n-   [#1425](https://github.com/TanStack/virtual/pull/1425) [`4c7bc6a`](https://github.com/TanStack/virtual/commit/4c7bc6ab3e23",
+                        "notes_truncated": true,
+                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/virtual-core%403.19.18"
+                    },
+                    {
+                        "version": "@tanstack/svelte-virtual@3.13.59",
+                        "date": "2026-12-09",
+                        "notes": "### Patch Changes\n\n-   [#1429](https://github.com/TanStack/virtual/pull/1429) [`b5d5bf5`](https://github.com/TanStack/virtual/commit/b5d5bf53f74b1127e9741b0fae868ac7238786ed) - Support `isRtl` on horizontal window virtualizers. In a `dir=\"rtl\"` document `window.scrollX` is 0 at the start and negative towards the end, like an RTL element's `scrollLeft`, but the window was read and written as is: scrolling never advanced the range and `scrollToIndex`, `scrollToOffset` and `scrollBy` were clamped to the start. The window offset is now negated under `isRtl`, as for elements, and so is the `window.",
+                        "notes_truncated": true,
+                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/svelte-virtual%403.13.59"
+                    },
+                    {
+                        "version": "@tanstack/solid-virtual@3.13.60",
+                        "date": "2026-12-09",
+                        "notes": "### Patch Changes\n\n-   [#1429](https://github.com/TanStack/virtual/pull/1429) [`b5d5bf5`](https://github.com/TanStack/virtual/commit/b5d5bf53f74b1127e9741b0fae868ac7238786ed) - Support `isRtl` on horizontal window virtualizers. In a `dir=\"rtl\"` document `window.scrollX` is 0 at the start and negative towards the end, like an RTL element's `scrollLeft`, but the window was read and written as is: scrolling never advanced the range and `scrollToIndex`, `scrollToOffset` and `scrollBy` were clamped to the start. The window offset is now negated under `isRtl`, as for elements, and so is the `window.",
+                        "notes_truncated": true,
+                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/solid-virtual%403.13.60"
+                    },
+                    {
+                        "version": "@tanstack/react-virtual@3.14.33",
+                        "date": "2026-12-09",
+                        "notes": "### Patch Changes\n\n-   [#1429](https://github.com/TanStack/virtual/pull/1429) [`b5d5bf5`](https://github.com/TanStack/virtual/commit/b5d5bf53f74b1127e9741b0fae868ac7238786ed) - Support `isRtl` on horizontal window virtualizers. In a `dir=\"rtl\"` document `window.scrollX` is 0 at the start and negative towards the end, like an RTL element's `scrollLeft`, but the window was read and written as is: scrolling never advanced the range and `scrollToIndex`, `scrollToOffset` and `scrollBy` were clamped to the start. The window offset is now negated under `isRtl`, as for elements, and so is the `window.",
+                        "notes_truncated": true,
+                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/react-virtual%403.14.33"
+                    },
+                    {
+                        "version": "@tanstack/marko-virtual@3.16.19",
+                        "date": "2026-12-09",
+                        "notes": "### Patch Changes\n\n-   [#1429](https://github.com/TanStack/virtual/pull/1429) [`b5d5bf5`](https://github.com/TanStack/virtual/commit/b5d5bf53f74b1127e9741b0fae868ac7238786ed) - Support `isRtl` on horizontal window virtualizers. In a `dir=\"rtl\"` document `window.scrollX` is 0 at the start and negative towards the end, like an RTL element's `scrollLeft`, but the window was read and written as is: scrolling never advanced the range and `scrollToIndex`, `scrollToOffset` and `scrollBy` were clamped to the start. The window offset is now negated under `isRtl`, as for elements, and so is the `window.",
+                        "notes_truncated": true,
+                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/marko-virtual%403.16.19"
+                    },
+                    {
+                        "version": "@tanstack/lit-virtual@3.15.10",
+                        "date": "2026-12-09",
+                        "notes": "### Patch Changes\n\n-   [#1429](https://github.com/TanStack/virtual/pull/1429) [`b5d5bf5`](https://github.com/TanStack/virtual/commit/b5d5bf53f74b1127e9741b0fae868ac7238786ed) - Support `isRtl` on horizontal window virtualizers. In a `dir=\"rtl\"` document `window.scrollX` is 0 at the start and negative towards the end, like an RTL element's `scrollLeft`, but the window was read and written as is: scrolling never advanced the range and `scrollToIndex`, `scrollToOffset` and `scrollBy` were clamped to the start. The window offset is now negated under `isRtl`, as for elements, and so is the `window.",
+                        "notes_truncated": true,
+                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/lit-virtual%403.15.10"
+                    },
+                    {
+                        "version": "@tanstack/angular-virtual@6.1.19",
+                        "date": "2026-12-09",
+                        "notes": "### Patch Changes\n\n-   [#1429](https://github.com/TanStack/virtual/pull/1429) [`b5d5bf5`](https://github.com/TanStack/virtual/commit/b5d5bf53f74b1127e9741b0fae868ac7238786ed) - Support `isRtl` on horizontal window virtualizers. In a `dir=\"rtl\"` document `window.scrollX` is 0 at the start and negative towards the end, like an RTL element's `scrollLeft`, but the window was read and written as is: scrolling never advanced the range and `scrollToIndex`, `scrollToOffset` and `scrollBy` were clamped to the start. The window offset is now negated under `isRtl`, as for elements, and so is the `window.",
+                        "notes_truncated": true,
+                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/angular-virtual%406.1.19"
+                    },
                     {
                         "version": "@tanstack/vue-virtual@3.13.58",
                         "date": "2026-12-03",
@@ -196,62 +252,6 @@
                         "notes": "### Patch Changes\n\n-   Updated dependencies \\[[`264aba1`](https://github.com/TanStack/virtual/commit/264aba1c96baf1086d79b466bbf495536db55607), [`181257e`](https://github.com/TanStack/virtual/commit/181257e734ca8df0c32e53f4ae41c648957508b7), [`ff96797`](https://github.com/TanStack/virtual/commit/ff967974a7b906cb9e483ffafde89f585f8149a6)]:\n    -   @tanstack/virtual-core@3.19.17",
                         "notes_truncated": false,
                         "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/lit-virtual%403.15.9"
-                    },
-                    {
-                        "version": "@tanstack/angular-virtual@6.1.18",
-                        "date": "2026-12-03",
-                        "notes": "### Patch Changes\n\n-   Updated dependencies \\[[`264aba1`](https://github.com/TanStack/virtual/commit/264aba1c96baf1086d79b466bbf495536db55607), [`181257e`](https://github.com/TanStack/virtual/commit/181257e734ca8df0c32e53f4ae41c648957508b7), [`ff96797`](https://github.com/TanStack/virtual/commit/ff967974a7b906cb9e483ffafde89f585f8149a6)]:\n    -   @tanstack/virtual-core@3.19.17",
-                        "notes_truncated": false,
-                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/angular-virtual%406.1.18"
-                    },
-                    {
-                        "version": "@tanstack/vue-virtual@3.13.57",
-                        "date": "2026-11-30",
-                        "notes": "### Patch Changes\n\n-   Updated dependencies \\[[`09ee96c`](https://github.com/TanStack/virtual/commit/09ee96c33f19b146f19bdc5cd4e5b9414dbebca1)]:\n    -   @tanstack/virtual-core@3.19.16",
-                        "notes_truncated": false,
-                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/vue-virtual%403.13.57"
-                    },
-                    {
-                        "version": "@tanstack/vue-virtual@3.13.56",
-                        "date": "2026-11-30",
-                        "notes": "### Patch Changes\n\n-   Updated dependencies \\[[`f78d04a`](https://github.com/TanStack/virtual/commit/f78d04a7af537c4b14de79d11ca4750e0ed01266), [`5a6a279`](https://github.com/TanStack/virtual/commit/5a6a279dfd1856a4a33794d75504f52a60cb828f)]:\n    -   @tanstack/virtual-core@3.19.15",
-                        "notes_truncated": false,
-                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/vue-virtual%403.13.56"
-                    },
-                    {
-                        "version": "@tanstack/virtual-core@3.19.16",
-                        "date": "2026-11-30",
-                        "notes": "### Patch Changes\n\n-   [#1413](https://github.com/TanStack/virtual/pull/1413) [`09ee96c`](https://github.com/TanStack/virtual/commit/09ee96c33f19b146f19bdc5cd4e5b9414dbebca1) - Fix the ResizeObserver loop error when the scroll element shrinks in a framework that removes rows without clearing their refs, such as Solid: rows that a render detaches inside the scroll element's ResizeObserver delivery are now unobserved before the browser delivers again.",
-                        "notes_truncated": false,
-                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/virtual-core%403.19.16"
-                    },
-                    {
-                        "version": "@tanstack/virtual-core@3.19.15",
-                        "date": "2026-11-30",
-                        "notes": "### Patch Changes\n\n-   [#1409](https://github.com/TanStack/virtual/pull/1409) [`f78d04a`](https://github.com/TanStack/virtual/commit/f78d04a7af537c4b14de79d11ca4750e0ed01266) - Fix a scroll command stopping short of a target near the top while a scroll correction is held (iOS touch, or a bounce). For example, `scrollToIndex(0)` right after a tap that grew a row above the viewport ended the size of that growth below the top. The held correction is now written first, then the command.\n\n-   [#1412](https://github.com/TanStack/virtual/pull/1412) [`5a6a279`](https://github.com/TanStack/virtual/comm",
-                        "notes_truncated": true,
-                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/virtual-core%403.19.15"
-                    },
-                    {
-                        "version": "@tanstack/svelte-virtual@3.13.57",
-                        "date": "2026-11-30",
-                        "notes": "### Patch Changes\n\n-   Updated dependencies \\[[`09ee96c`](https://github.com/TanStack/virtual/commit/09ee96c33f19b146f19bdc5cd4e5b9414dbebca1)]:\n    -   @tanstack/virtual-core@3.19.16",
-                        "notes_truncated": false,
-                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/svelte-virtual%403.13.57"
-                    },
-                    {
-                        "version": "@tanstack/svelte-virtual@3.13.56",
-                        "date": "2026-11-30",
-                        "notes": "### Patch Changes\n\n-   Updated dependencies \\[[`f78d04a`](https://github.com/TanStack/virtual/commit/f78d04a7af537c4b14de79d11ca4750e0ed01266), [`5a6a279`](https://github.com/TanStack/virtual/commit/5a6a279dfd1856a4a33794d75504f52a60cb828f)]:\n    -   @tanstack/virtual-core@3.19.15",
-                        "notes_truncated": false,
-                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/svelte-virtual%403.13.56"
-                    },
-                    {
-                        "version": "@tanstack/solid-virtual@3.13.58",
-                        "date": "2026-11-30",
-                        "notes": "### Patch Changes\n\n-   Updated dependencies \\[[`09ee96c`](https://github.com/TanStack/virtual/commit/09ee96c33f19b146f19bdc5cd4e5b9414dbebca1)]:\n    -   @tanstack/virtual-core@3.19.16",
-                        "notes_truncated": false,
-                        "url": "https://github.com/TanStack/virtual/releases/tag/%40tanstack/solid-virtual%403.13.58"
                     }
                 ]
             },
@@ -261,7 +261,7 @@
                 "latest_version": "4.0.0",
                 "last_publish": "2026-08-11",
                 "first_publish": "2020-12-14",
-                "weekly_downloads": 14427,
+                "weekly_downloads": 14066,
                 "peer_deps": {
                     "svelte": "^5.0.0"
                 },
@@ -269,7 +269,7 @@
                 "error": null,
                 "stars": 644,
                 "archived": false,
-                "pushed_at": "2026-12-06",
+                "pushed_at": "2026-12-07",
                 "last_release": "2026-08-11",
                 "recent_releases": [
                     {
@@ -287,7 +287,7 @@
                 "latest_version": "1.4.2",
                 "last_publish": "2025-03-01",
                 "first_publish": "2024-06-16",
-                "weekly_downloads": 3410,
+                "weekly_downloads": 4673,
                 "peer_deps": {
                     "svelte": "^5.20.5"
                 },
@@ -305,7 +305,7 @@
                 "latest_version": "3.0.1",
                 "last_publish": "2019-08-22",
                 "first_publish": "2018-04-03",
-                "weekly_downloads": 36669,
+                "weekly_downloads": 41315,
                 "peer_deps": null,
                 "svelte_peer": null,
                 "error": null,
@@ -321,7 +321,7 @@
                 "latest_version": "0.6.3",
                 "last_publish": "2024-02-26",
                 "first_publish": "2022-07-22",
-                "weekly_downloads": 6170,
+                "weekly_downloads": 7400,
                 "peer_deps": {
                     "svelte": "^3.54.0 || ^4.0.0"
                 },
@@ -339,7 +339,7 @@
                 "latest_version": "1.3.0",
                 "last_publish": "2023-07-16",
                 "first_publish": "2021-05-19",
-                "weekly_downloads": 14738,
+                "weekly_downloads": 14783,
                 "peer_deps": {
                     "svelte": ">=3.5.0"
                 },
@@ -359,7 +359,7 @@
                 "latest_version": "0.56.0",
                 "last_publish": "2026-11-25",
                 "first_publish": "2022-10-22",
-                "weekly_downloads": 1820431,
+                "weekly_downloads": 1783601,
                 "peer_deps": {
                     "vue": ">=3.2",
                     "react": ">=16.14.0",
@@ -372,9 +372,9 @@
                 },
                 "svelte_peer": ">=5.0",
                 "error": null,
-                "stars": 3779,
+                "stars": 3780,
                 "archived": false,
-                "pushed_at": "2026-12-05",
+                "pushed_at": "2026-12-09",
                 "last_release": "2026-11-25",
                 "recent_releases": [
                     {
@@ -496,13 +496,13 @@
         {
             "gap": "measurement-cache snapshot/restore",
             "held_by": "virtua (watchlist)",
-            "why": "virtua stabilized CacheSnapshot 2026-08-20; we restore scroll by index/offset but not measured sizes, so a deep restore re-measures",
+            "why": "virtua stabilized CacheSnapshot 2026-08-20; we restore scroll by index/offset but not measured sizes, so a deep restore re-measures; TanStack 3.19.18 (2026-12-09) also restores lanes from initialMeasurementsCache",
             "worth_doing": "low urgency; only matters for lists restored deep into long dynamic-height datasets"
         },
         {
             "gap": "user-gesture takeover of an in-flight programmatic scroll / public cancelScroll()",
             "held_by": "@tanstack/svelte-virtual (virtual-core 3.18.0, 3.19.1, 3.19.5, 3.19.7, 3.19.9)",
-            "why": "keyboard input aborts our in-flight scroll(); wheel/touch takeover not verified and there is no public cancel API; 3.19.1 (2026-10-12) lets a user scroll end a non-smooth scrollToIndex before reconcile; 3.19.5 (2026-10-15) extends this to iOS 27 flings: a command during a fling stops it, user takeover cancels it; 3.19.7 (2026-10-22): explicit scroll cancels stale anchor work, clamped compensation retry held while a touch owns the scroll; 3.19.9 (2026-10-29): a command during a touch fling stops it on Android too",
+            "why": "keyboard input aborts our in-flight scroll(); wheel/touch takeover not verified and there is no public cancel API; 3.19.1 (2026-10-12) lets a user scroll end a non-smooth scrollToIndex before reconcile; 3.19.5 (2026-10-15) extends this to iOS 27 flings: a command during a fling stops it, user takeover cancels it; 3.19.7 (2026-10-22): explicit scroll cancels stale anchor work, clamped compensation retry held while a touch owns the scroll; 3.19.9 (2026-10-29): a command during a touch fling stops it on Android too; 2026-12-10: unmerged commit c5a0df4 (branch fix/issue-455-configurable-ids) holds anchor corrections during active wheel input (Linux WebKit); touch takeover and public cancel still unverified",
             "worth_doing": "verify wheel/touch takeover first; public cancel is cheap if requested",
             "opened": "2026-10-11"
         },
@@ -532,37 +532,37 @@
     ],
     "compare_validation": {
         "@tanstack/svelte-virtual": {
-            "validated_against_version": "3.13.58",
-            "note": "3.13.58 / virtual-core 3.19.17 (2026-12-03): svelte adapter re-reads bind:this scroll element (#1368); held correction written before scroll command (#1409); re-observe rekeyed nodes (#1423); resizeItem after measure (#1420); Vue/Solid RO fixes. No them: cell flips. Tier 1 clean 2026-12-06."
+            "validated_against_version": "3.13.59",
+            "note": "3.13.59 / virtual-core 3.19.18 (2026-12-09): align:'auto' shows start of oversized item (#1426); cache size measured at estimate (#1425); lanes restored from initialMeasurementsCache (#1427); isRtl on horizontal window virtualizers (#1429). No them: cell flips. Tier 1 clean 2026-12-10."
         },
         "svelte-tiny-virtual-list": {
             "validated_against_version": "4.0.0",
-            "note": "2026-11-15: header/footer row fixed on main (c8d959a, #454); HUM-39 closed. Tier 1 clean. Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change)."
+            "note": "2026-11-15: header/footer row fixed on main (c8d959a, #454); HUM-39 closed. Tier 1 clean. Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change). Tier 1 clean 2026-12-10 (no version change)."
         },
         "svelte-virtuallists": {
             "validated_against_version": "1.4.2",
-            "note": "dormancy claim (no release since 2025-03) re-checked 2026-09-17 and still accurate Tier 1 clean 2026-11-15 (no version change). Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change)."
+            "note": "dormancy claim (no release since 2025-03) re-checked 2026-09-17 and still accurate Tier 1 clean 2026-11-15 (no version change). Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change). Tier 1 clean 2026-12-10 (no version change)."
         },
         "@sveltejs/svelte-virtual-list": {
             "validated_against_version": "3.0.1",
-            "note": "Tier 1 clean 2026-11-10 (no version change). Tier 1 clean 2026-11-15 (no version change). Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change)."
+            "note": "Tier 1 clean 2026-11-10 (no version change). Tier 1 clean 2026-11-15 (no version change). Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change). Tier 1 clean 2026-12-10 (no version change)."
         },
         "virtua": {
             "validated_against_version": "0.56.0",
-            "note": "0.56.0 (2026-11-25): Solid v1 dropped, migrated to Solid 2 (#1061); 'React, Vue, Solid, Svelte' coverage still accurate. No them: cell flips. Tier 1 clean 2026-11-26. Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change)."
+            "note": "0.56.0 (2026-11-25): Solid v1 dropped, migrated to Solid 2 (#1061); 'React, Vue, Solid, Svelte' coverage still accurate. No them: cell flips. Tier 1 clean 2026-11-26. Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change). Tier 1 clean 2026-12-10 (no version change)."
         },
         "svelte-virtual": {
             "validated_against_version": "0.6.3",
-            "note": "new page 2026-09-30; 0.6.3 (2024-02-26) peer ^3.54||^4; 1.0.0-next.22 (2024-11-11) peer ^5.0.0; fixed itemSize, List+Grid. All claims verified 2026-10-05. Tier 1 clean 2026-11-15 (no version change). Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change)."
+            "note": "new page 2026-09-30; 0.6.3 (2024-02-26) peer ^3.54||^4; 1.0.0-next.22 (2024-11-11) peer ^5.0.0; fixed itemSize, List+Grid. All claims verified 2026-10-05. Tier 1 clean 2026-11-15 (no version change). Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change). Tier 1 clean 2026-12-10 (no version change)."
         },
         "svelte-virtual-scroll-list": {
             "validated_against_version": "1.3.0",
-            "note": "new page 2026-11-12 (#454). Claims verified 2026-11-15: unmaintained (README '⚠️ No longer maintained'), Svelte 3 slots, 1.3.0 July 2023, peer >=3.5.0. Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change)."
+            "note": "new page 2026-11-12 (#454). Claims verified 2026-11-15: unmaintained (README '⚠️ No longer maintained'), Svelte 3 slots, 1.3.0 July 2023, peer >=3.5.0. Tier 1 clean 2026-11-20 (no version change). Tier 1 clean 2026-11-26 (no version change). Tier 1 clean 2026-11-30 (no version change). Tier 1 clean 2026-12-06 (no version change). Tier 1 clean 2026-12-10 (no version change)."
         }
     },
     "seo": {
         "export_date": "2026-10-15",
-        "trends_latest_date": "2026-12-03",
+        "trends_latest_date": "2026-12-07",
         "striking_distance": [
             {
                 "query": "svelte virtual list",
@@ -623,41 +623,25 @@
         "underperforming_pages": [
             {
                 "page": "https://virtuallist.svelte.page/docs/accessibility",
-                "impressions": 355,
-                "position": 19.9,
+                "impressions": 479,
+                "position": 20.5,
                 "ctr": 0.0,
-                "window": "28d to 2026-12-03",
-                "note": "only 2 visible queries (1 impr each); not ticketed 2026-12-06"
-            },
-            {
-                "page": "https://virtuallist.svelte.page/compare/tanstack-virtual",
-                "impressions": 141,
-                "position": 8.3,
-                "ctr": 0.0,
-                "window": "28d to 2026-12-03",
-                "note": "off-intent queries; not ticketed"
+                "window": "28d to 2026-12-07",
+                "note": "impressions_increased; not ticketed"
             },
             {
                 "page": "https://virtuallist.svelte.page/docs/scroll-methods",
-                "impressions": 113,
-                "position": 22.7,
+                "impressions": 158,
+                "position": 23.0,
                 "ctr": 0.0,
-                "window": "28d to 2026-12-03"
+                "window": "28d to 2026-12-07"
             },
             {
                 "page": "https://virtuallist.svelte.page/compare/virtua",
-                "impressions": 79,
+                "impressions": 86,
                 "position": 9.5,
                 "ctr": 0.0,
-                "window": "28d to 2026-12-03"
-            },
-            {
-                "page": "https://virtuallist.svelte.page/docs/infinite-scroll",
-                "impressions": 59,
-                "position": 10.5,
-                "ctr": 0.0,
-                "window": "28d to 2026-12-03",
-                "evidence": "7723efa4-0108-4e6b-a284-1b89266bf3e0"
+                "window": "28d to 2026-12-07"
             }
         ],
         "recommendations_open": [
@@ -669,13 +653,13 @@
             "watch /compare/tanstack-virtual CTR: 132 impr, 1 click at pos 8.6 (not ticketed)",
             "hub /docs + /compare/virtua: 0 clicks at pos 5-7 (not ticketed)"
         ],
-        "note": "QueryHippo 28d to 2026-12-03 (evidence 0164f68a-185e-4a43-b857-ac430ac6e833, low_volume): 11 clicks (was 10), 1518 impr (+161%), pos 21.0 (was 9.4). Page opps 672d1299-a9c0-4f8e-89cc-c54a62d36d31 (13, all impressions_increased); query opps 0 (27f96a64-4b28-4a04-8d5a-c040e4060aa7). Tracked kw 9c4678fb-f50c-4924-bef7-5101359d77b4. Sitemap 34 URLs (2026-12-05 ok), 25 with impressions.",
+        "note": "QueryHippo 28d to 2026-12-07 (evidence e989b331-2d59-4a00-b117-693b5dbfb996, low_volume): 11 clicks (was 10), 1929 impr (was 627), pos 23.2 (was 9.4). Page opps b4f2193f-8cac-43b0-9da5-1034f563e333 (15); query opps 87672740-9a20-4d45-b2a7-c352d0cc4a91 (1: 'virtua npm' newly_observed, 20 impr pos 5.0 on /compare/virtua). Tracked kw b2692b0f-b18a-4015-8080-156d9c03ca80. Sitemap 34 URLs (2026-12-05 ok), 26 with impressions.",
         "site_28d": {
-            "window_end": "2026-12-03",
+            "window_end": "2026-12-07",
             "clicks": 11,
-            "impressions": 1518,
-            "position": 21.0,
-            "evidence": "0164f68a-185e-4a43-b857-ac430ac6e833"
+            "impressions": 1929,
+            "position": 23.2,
+            "evidence": "e989b331-2d59-4a00-b117-693b5dbfb996"
         },
         "sitemap_zero_impressions": [
             "/blog/cursor-pagination-infinite-scroll-convex-svelte",
@@ -685,7 +669,6 @@
             "/docs/install",
             "/examples/basic-list",
             "/examples/header-footer",
-            "/examples/horizontal",
             "/perf-test"
         ]
     },
@@ -693,7 +676,7 @@
         "property_id": "22990673-2bae-41e5-9551-229df5ce4163"
     },
     "tickets": {
-        "last_checked": "2026-12-06",
+        "last_checked": "2026-12-10",
         "note": "Paperclip instance rebuilt 2026-10-25; prior HUM-48/49/50/99/142 lost and refiled; HUM-51 (done) not refiled.",
         "known": {
             "vs-tiny-header-footer-parity": {

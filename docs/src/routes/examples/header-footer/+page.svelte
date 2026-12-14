@@ -30,7 +30,7 @@
             tag: 'MEASURED CONTENT',
             title: { prefix: 'measured ', accent: 'headers & footers', end: '.' },
             description:
-                'Header and footer snippets participate in the scrollable content. Resize either snippet, navigate to a reading row or the physical end, and remove all rows to see how empty lists behave.',
+                'Header and footer snippets participate in the scrollable content. Resize either snippet, navigate to a reading row or the physical end, and remove all rows to see how empty lists behave. See the [header and footer props docs](/docs/api/props) and [scroll methods guide](/docs/scroll-methods).',
             snippet: demo,
             codeSnippet: code,
             barCells: [

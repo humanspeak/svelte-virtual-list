@@ -120,7 +120,7 @@ orientation?: 'vertical' | 'horizontal'
 // Default: 'vertical'
 ```
 
-Horizontal mode uses LTR `scrollLeft` behavior. RTL horizontal normalization is not currently supported. When switching axes, provide `itemKey` so the list can preserve the same logical visible item while rebuilding axis-specific measurements.
+Horizontal mode uses LTR `scrollLeft` behavior. RTL horizontal normalization is not currently supported. When switching axes, provide `itemKey` so the list can preserve the same logical visible item while rebuilding axis-specific measurements. See the [Horizontal and Responsive Lists guide](/docs/horizontal) and the [interactive horizontal example](/examples/horizontal).
 
 ### defaultEstimatedItemSize
 
@@ -131,7 +131,7 @@ defaultEstimatedItemSize?: number
 // Default: 40
 ```
 
-Use this axis-neutral prop for new code, especially when `orientation` can change. If both size props are provided, `defaultEstimatedItemSize` takes precedence.
+Use this axis-neutral prop for new code, especially when `orientation` can change. If both size props are provided, `defaultEstimatedItemSize` takes precedence. See [Variable Heights](/docs/variable-heights) for how estimates interact with dynamic measurement.
 
 ### defaultEstimatedItemHeight
 
@@ -165,7 +165,7 @@ Ids must be unique in a document. When a page has more than one list, give each 
 
 ### onLoadMore
 
-Callback triggered when scrolling near the end of the list.
+Callback triggered when scrolling near the end of the list. See the [Infinite Scroll guide](/docs/infinite-scroll) and [Events & Callbacks](/docs/api/events) for empty-page handling and cursor pagination patterns.
 
 ```typescript
 onLoadMore?: () => void | Promise<void>
@@ -209,7 +209,7 @@ viewportClass?: string
 
 ### viewportLabel
 
-Accessible label announced for the scrollable viewport. The viewport renders as a focusable `role="region"`, so keyboard users can Tab to it and operate it with the standard scroll keys (arrows, PageUp/PageDown, Space, Shift+Space, Home, End).
+Accessible label announced for the scrollable viewport. The viewport renders as a focusable `role="region"`, so keyboard users can Tab to it and operate it with the standard scroll keys (arrows, PageUp/PageDown, Space, Shift+Space, Home, End). See the [Keyboard & Accessibility guide](/docs/accessibility) for full key bindings and focus styling.
 
 ```typescript
 viewportLabel?: string // default: 'Scrollable list'
@@ -235,7 +235,7 @@ itemsClass?: string
 
 ### debug
 
-Enable debug mode with visual overlay.
+Enable [debug mode](/docs/debug) with a visual overlay displaying live range and measurement stats.
 
 ```typescript
 debug?: boolean
@@ -244,7 +244,7 @@ debug?: boolean
 
 ### debugFunction
 
-Custom callback to receive debug information.
+Custom callback to receive [`SvelteVirtualListDebugInfo`](/docs/api/types) snapshots on scroll and measurement updates. See [Events & Callbacks](/docs/api/events) and [Debug Mode](/docs/debug) for usage examples.
 
 ```typescript
 debugFunction?: (info: SvelteVirtualListDebugInfo) => void
@@ -265,3 +265,11 @@ When set, adds `data-testid` attributes:
 - `{testId}-viewport`
 - `{testId}-content`
 - `{testId}-items`
+
+## See also
+
+- [Methods Reference](/docs/api/methods) — programmatic `scroll()` and `scrollToOffset()` API
+- [Events & Callbacks](/docs/api/events) — `onLoadMore` and `debugFunction` details
+- [Types Reference](/docs/api/types) — exported TypeScript types for props, scroll options, and debug info
+- [SSR Support](/docs/ssr) — SvelteKit server rendering and hydration behavior
+- [Compare Virtualizers](/compare) — see how these props compare with other Svelte virtual lists

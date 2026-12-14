@@ -79,3 +79,13 @@ A more accurate initial estimate improves scrollbar accuracy before items are me
 ## Dynamic Content
 
 Items can change height at any time (e.g., expanding/collapsing). The component automatically detects height changes and adjusts scroll positions accordingly.
+
+Building a chat or LLM interface where messages grow token-by-token at the bottom of the viewport? [@humanspeak/svelte-virtual-chat](https://virtualchat.svelte.page) adds bottom gravity, follow-bottom stability, in-frame streaming height correction, and anchored history prepends.
+
+## See also
+
+- [Variable Height Example](/examples/variable-height) — interactive demo with expandable rows
+- [Props Reference](/docs/api/props) — `defaultEstimatedItemSize`, `defaultEstimatedItemHeight`, and `itemKey`
+- [Debug Mode](/docs/debug) — inspect `processedItems` and `averageItemHeight` live
+- [SSR Support](/docs/ssr) — how initial height estimates work during server rendering
+- [Compare Virtualizers](/compare) — how automatic dynamic measurement compares with other Svelte libraries
