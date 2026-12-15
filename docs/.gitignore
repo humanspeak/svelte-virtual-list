@@ -44,3 +44,6 @@ static/llms-full.txt
 # Generated example mirrors (exampleMirrorsPlugin)
 static/examples.md
 static/examples/
+
+# Generated Markdown mirrors of published blog posts
+/static/blog/*.md

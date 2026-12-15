@@ -61,8 +61,9 @@ jobs:
             - uses: pnpm/action-setup@v6 # zizmor: ignore[unpinned-uses]
 
             - name: Use Node.js 24
-              uses: actions/setup-node@v7 # zizmor: ignore[unpinned-uses,cache-poisoning]
+              uses: actions/setup-node@v7 # zizmor: ignore[unpinned-uses]
               with:
+                  package-manager-cache: false
                   node-version: 24
                   cache: ''
 
@@ -97,8 +98,9 @@ jobs:
             - uses: pnpm/action-setup@v6 # zizmor: ignore[unpinned-uses]
 
             - name: Use Node.js - 24
-              uses: actions/setup-node@v7 # zizmor: ignore[unpinned-uses,cache-poisoning]
+              uses: actions/setup-node@v7 # zizmor: ignore[unpinned-uses]
               with:
+                  package-manager-cache: false
                   node-version: 24
                   registry-url: https://registry.npmjs.org
                   scope: '@humanspeak'

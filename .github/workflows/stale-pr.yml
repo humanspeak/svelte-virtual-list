@@ -1,8 +1,10 @@
+# Shared workflow managed by humanspeak/docs-kit .github/release-workflows/sync.py
 name: Mark stale PRs
 
 permissions:
     issues: write
     pull-requests: write
+
 on:
     schedule:
         - cron: 30 1 * * * # Runs at 1:30 AM UTC daily
