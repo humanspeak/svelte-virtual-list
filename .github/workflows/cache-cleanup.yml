@@ -1,11 +1,13 @@
+# Shared workflow managed by humanspeak/docs-kit .github/release-workflows/sync.py
 name: Cache Cleanup
 
 permissions:
-    actions: read
+    actions: write
 
 on:
     schedule:
         - cron: 0 0 1 * * # Monthly cleanup
+    workflow_dispatch: # Manual trigger
 
 jobs:
     cleanup:
@@ -17,15 +19,4 @@ jobs:
                   REPO: ${{ github.repository }}
                   BRANCH: main
               run: |
-                  gh extension install actions/gh-actions-cache
-
-                  echo "Fetching list of cache key"
-                  cacheKeys=$(gh actions-cache list -R $REPO -B $BRANCH | cut -f 1 )
-
-                  ## Setting this to not fail the workflow while deleting cache keys.
-                  set +e
-                  echo "Deleting caches..."
-                  for cacheKey in $cacheKeys
-                  do
-                      gh actions-cache delete $cacheKey -R $REPO -B $BRANCH --confirm
-                  done
+                  gh cache delete --all --repo "$REPO" --ref "refs/heads/$BRANCH" --succeed-on-no-caches

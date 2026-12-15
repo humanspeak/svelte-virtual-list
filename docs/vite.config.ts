@@ -1,14 +1,5 @@
-import { rehypeKeepCase } from '@humanspeak/docs-kit/mdsvex'
-import {
-    demoManifestPlugin,
-    docMirrorsPlugin,
-    exampleMirrorsPlugin,
-    indexNowPlugin,
-    llmsFullPlugin,
-    llmsPlugin,
-    sitemapManifestPlugin,
-    socialCardsPlugin
-} from '@humanspeak/docs-kit/vite'
+import { docsKitRehypePlugins } from '@humanspeak/docs-kit/mdsvex'
+import { docsKitVitePlugins } from '@humanspeak/docs-kit/vite'
 import { svelteMotionOptimize } from '@humanspeak/svelte-motion/vite'
 import { sentrySvelteKit } from '@sentry/sveltekit/vite'
 import adapter from '@sveltejs/adapter-cloudflare'
@@ -48,55 +39,42 @@ const supportedLangs = new Set([
 
 export default defineConfig({
     plugins: [
-        sitemapManifestPlugin({
-            extraPages: competitors.map((competitor) => ({
-                route: `/compare/${competitor.slug}`,
-                source: 'src/lib/compare-data.ts'
-            }))
-        }),
-        demoManifestPlugin({ split: true }),
-        docMirrorsPlugin({ siteUrl: docsConfig.url }),
-        // Before llmsPlugin: the llms.txt index links the example mirrors
-        // this plugin writes (static/examples.md + static/examples/<slug>.md).
-        exampleMirrorsPlugin({
-            siteUrl: docsConfig.url,
-            sourceBaseUrl: `https://github.com/${docsConfig.repo}/blob/main/docs`
-        }),
-        llmsPlugin({
-            siteUrl: docsConfig.url,
-            pkgName: docsConfig.name,
-            description: docsConfig.description,
-            prepend: 'llms-positioning.md',
+        ...docsKitVitePlugins({
+            config: docsConfig,
             comparisons: {
                 ours,
                 competitors,
                 priority: ['virtua', 'tanstack-virtual', 'sveltejs-svelte-virtual-list']
+            },
+            sitemap: {
+                extraPages: competitors.map((competitor) => ({
+                    route: `/compare/${competitor.slug}`,
+                    source: 'src/lib/compare-data.ts'
+                }))
+            },
+            exampleMirrors: {
+                sourceBaseUrl: `https://github.com/${docsConfig.repo}/blob/main/docs`
+            },
+            llms: {
+                prepend: 'llms-positioning.md'
+            },
+            socialCards: {
+                extraPages: competitors.map((competitor) => ({
+                    ogSlug: `compare-${competitor.slug}`,
+                    ogTitle: `vs ${competitor.name}`,
+                    ogTagline: competitor.tagline,
+                    ogFeatures: [
+                        'Feature Comparison',
+                        'Pros & Cons',
+                        'Source Linked',
+                        'Honest Verdict'
+                    ]
+                }))
+            },
+            indexNow: {
+                key: indexNowKey,
+                productionMode: 'indexnow'
             }
-        }),
-        llmsFullPlugin({
-            siteUrl: docsConfig.url,
-            pkgName: docsConfig.name,
-            prepend: 'llms-positioning.md'
-        }),
-        socialCardsPlugin({
-            npmPackage: docsConfig.npmPackage,
-            defaultTitle: docsConfig.name,
-            defaultDescription: docsConfig.description,
-            defaultFeatures: docsConfig.defaultFeatures,
-            extraPages: competitors.map((competitor) => ({
-                ogSlug: `compare-${competitor.slug}`,
-                ogTitle: `vs ${competitor.name}`,
-                ogTagline: competitor.tagline,
-                ogFeatures: ['Feature Comparison', 'Pros & Cons', 'Source Linked', 'Honest Verdict']
-            }))
-        }),
-        // Pings IndexNow with the sitemap manifest's URLs after a build run
-        // with `--mode indexnow` (the deploy script) — plain `vite build`
-        // never submits.
-        indexNowPlugin({
-            siteUrl: docsConfig.url,
-            key: indexNowKey,
-            productionMode: 'indexnow'
         }),
         svelteMotionOptimize(),
         tailwindcss(),
@@ -112,7 +90,7 @@ export default defineConfig({
             preprocess: [
                 vitePreprocess(),
                 mdsvex({
-                    rehypePlugins: [rehypeKeepCase],
+                    rehypePlugins: [...docsKitRehypePlugins],
                     highlight: {
                         highlighter: async (code, lang) => {
                             lang ??= 'text'
