@@ -353,10 +353,10 @@
                     and SSR-friendly behavior.
                 </p>
                 <div class="cta-row">
-                    <a class="pri" href="/docs">get started ↗</a>
+                    <a class="pri" href="/docs/install">install Svelte Virtual List ↗</a>
                     <a href="/docs/api/props">api reference</a>
                     <a href="/examples">live virtual list examples</a>
-                    <a href="/compare">compare</a>
+                    <a href="/compare">compare virtualizers</a>
                     <a href="/blog">blog</a>
                     <MotionButton
                         class="inst"

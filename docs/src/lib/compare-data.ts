@@ -5,6 +5,7 @@ export type { ComparisonFeature, ComparisonOurs, Competitor } from '@humanspeak/
 
 export const ours: ComparisonOurs = {
     name: 'Svelte Virtual List',
+    docsBaseHref: '/docs/install',
     npmPackage: '@humanspeak/svelte-virtual-list',
     slug: 'svelte-virtual-list',
     url: 'https://virtuallist.svelte.page'
