@@ -1,4 +1,5 @@
 import type { ComparisonOurs, Competitor } from '@humanspeak/docs-kit'
+import pkg from '../../../package.json' with { type: 'json' }
 
 export type { ComparisonFeature, ComparisonOurs, Competitor } from '@humanspeak/docs-kit'
 
@@ -9,6 +10,8 @@ export const ours: ComparisonOurs = {
     url: 'https://virtuallist.svelte.page'
 }
 
+const runtimeDependencies = String(Object.keys(pkg.dependencies ?? {}).length)
+
 const shared = {
     prosUs: [
         'Svelte 5-native component API with snippets and TypeScript generics',
@@ -17,7 +20,7 @@ const shared = {
         'Imperative scroll method with index and alignment control',
         'Vertical and horizontal layouts, including reactive orientation switching',
         'SSR-friendly package for SvelteKit apps',
-        'Zero runtime dependencies and MIT licensed'
+        'MIT licensed with no separate virtualizer core'
     ],
     consUs: [
         'Focused on one-dimensional lists, not grids or masonry layouts',
@@ -51,7 +54,11 @@ export const competitors: Competitor[] = [
             { name: 'Programmatic scroll to index', us: true, them: true },
             { name: 'Grid virtualization', us: false, them: true },
             { name: 'SSR-friendly SvelteKit usage', us: true, them: true },
-            { name: 'Runtime dependencies', us: '0', them: '@tanstack/virtual-core' }
+            {
+                name: 'Runtime dependencies',
+                us: runtimeDependencies,
+                them: '@tanstack/virtual-core'
+            }
         ],
         prosUs: [
             ...shared.prosUs,
@@ -101,7 +108,11 @@ export const competitors: Competitor[] = [
             { name: 'Sticky rows', us: false, them: true },
             { name: 'Infinite scroll helpers', us: true, them: 'User-land pattern' },
             { name: 'Programmatic scroll to index', us: true, them: true },
-            { name: 'Runtime dependencies', us: '0', them: '0' }
+            {
+                name: 'Runtime dependencies',
+                us: runtimeDependencies,
+                them: '0'
+            }
         ],
         prosUs: [
             ...shared.prosUs,
@@ -151,7 +162,11 @@ export const competitors: Competitor[] = [
             { name: 'Horizontal scrolling', us: 'LTR', them: true },
             { name: 'Reverse scrolling', us: false, them: true },
             { name: 'Framework coverage', us: 'Svelte', them: 'React, Vue, Solid, Svelte' },
-            { name: 'Runtime dependencies', us: '0', them: '0' }
+            {
+                name: 'Runtime dependencies',
+                us: runtimeDependencies,
+                them: '0'
+            }
         ],
         prosUs: [
             ...shared.prosUs,
@@ -201,7 +216,11 @@ export const competitors: Competitor[] = [
             { name: 'Header and footer snippets', us: 'Measured automatically', them: true },
             { name: 'Infinite scroll helpers', us: true, them: 'Footer snippet pattern' },
             { name: 'Programmatic scroll to index', us: true, them: true },
-            { name: 'Runtime dependencies', us: '0', them: '0' }
+            {
+                name: 'Runtime dependencies',
+                us: runtimeDependencies,
+                them: '0'
+            }
         ],
         prosUs: [
             ...shared.prosUs,
@@ -298,7 +317,11 @@ export const competitors: Competitor[] = [
             { name: 'Programmatic scroll to index', us: true, them: false },
             { name: 'TypeScript-first API', us: true, them: false },
             { name: 'Current maintenance', us: true, them: false },
-            { name: 'Runtime dependencies', us: '0', them: '0' }
+            {
+                name: 'Runtime dependencies',
+                us: runtimeDependencies,
+                them: '0'
+            }
         ],
         prosUs: [
             ...shared.prosUs,
@@ -356,7 +379,11 @@ export const competitors: Competitor[] = [
             { name: 'Programmatic scroll to index', us: true, them: true },
             { name: 'Item key as a function', us: true, them: 'Property name only' },
             { name: 'Current maintenance', us: true, them: false },
-            { name: 'Runtime dependencies', us: '0', them: '0' }
+            {
+                name: 'Runtime dependencies',
+                us: runtimeDependencies,
+                them: '0'
+            }
         ],
         prosUs: [
             ...shared.prosUs,

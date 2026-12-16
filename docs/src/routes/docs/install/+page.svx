@@ -11,8 +11,8 @@ description: "Install @humanspeak/svelte-virtual-list for Svelte 5. Copy the npm
     seo.title = 'Svelte Virtual List npm Package — Install for Svelte 5'
     seo.description = 'Install @humanspeak/svelte-virtual-list for Svelte 5. Copy the npm command, see requirements, and render your first virtual list in minutes.'
     seo.ogTitle = 'Install Svelte Virtual List'
-    seo.ogTagline = 'Add a dependency-free virtual list to a Svelte 5 project.'
-    seo.ogFeatures = ['Svelte 5', 'Zero Runtime Dependencies', 'TypeScript', 'SSR Ready']
+    seo.ogTagline = 'Add a lightweight virtual list to a Svelte 5 project.'
+    seo.ogFeatures = ['Svelte 5', 'Dynamic Row Heights', 'TypeScript', 'SSR Ready']
     seo.ogSlug = 'docs-install'
   }
 </script>
@@ -25,7 +25,7 @@ Install **@humanspeak/svelte-virtual-list** in a Svelte 5 project:
 npm install @humanspeak/svelte-virtual-list
 ```
 
-The package has zero runtime dependencies, includes [TypeScript types](/docs/api/types), and supports [SvelteKit SSR](/docs/ssr).
+The package uses `esm-env` for environment detection, includes [TypeScript types](/docs/api/types), and supports [SvelteKit SSR](/docs/ssr).
 
 ## Other package managers
 
