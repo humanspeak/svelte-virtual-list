@@ -6,5 +6,5 @@
 <CompareIndexV2
     {competitors}
     {ours}
-    introHtml="Honest, source-linked comparisons of <b>@humanspeak/svelte-virtual-list</b> against Svelte virtualizers including <b>TanStack Virtual</b>, <b>virtua</b>, <b>svelte-virtuallists</b>, <b>svelte-tiny-virtual-list</b>, and the legacy <b>@sveltejs/svelte-virtual-list</b>."
+    introHtml="Choose <b>Svelte Virtual List</b> for a Svelte 5 component with automatic row measurement and infinite loading. Choose <b>TanStack Virtual</b> for a headless grid or custom layout. Compare variable heights, scroll controls and SSR before migrating from <b>@sveltejs/svelte-virtual-list</b>."
 />

@@ -1,5 +1,5 @@
 ---
-title: "Svelte Virtual List npm Package — Install for Svelte 5"
+title: "Install Svelte Virtual List for Svelte 5 and SvelteKit"
 description: "Install @humanspeak/svelte-virtual-list for Svelte 5. Copy the npm command, see requirements, and render your first virtual list in minutes."
 ---
 
@@ -8,11 +8,11 @@ description: "Install @humanspeak/svelte-virtual-list for Svelte 5. Copy the npm
 
   const seo = getSeoContext()
   if (seo) {
-    seo.title = 'Svelte Virtual List npm Package — Install for Svelte 5'
+    seo.title = 'Install Svelte Virtual List for Svelte 5 and SvelteKit'
     seo.description = 'Install @humanspeak/svelte-virtual-list for Svelte 5. Copy the npm command, see requirements, and render your first virtual list in minutes.'
     seo.ogTitle = 'Install Svelte Virtual List'
-    seo.ogTagline = 'Add a dependency-free virtual list to a Svelte 5 project.'
-    seo.ogFeatures = ['Svelte 5', 'Zero Runtime Dependencies', 'TypeScript', 'SSR Ready']
+    seo.ogTagline = 'Add a lightweight virtual list to a Svelte 5 project.'
+    seo.ogFeatures = ['Svelte 5', 'Dynamic Row Heights', 'TypeScript', 'SSR Ready']
     seo.ogSlug = 'docs-install'
   }
 </script>
@@ -25,7 +25,7 @@ Install **@humanspeak/svelte-virtual-list** in a Svelte 5 project:
 npm install @humanspeak/svelte-virtual-list
 ```
 
-The package has zero runtime dependencies, includes [TypeScript types](/docs/api/types), and supports [SvelteKit SSR](/docs/ssr).
+The package uses `esm-env` for environment detection, includes [TypeScript types](/docs/api/types), and supports [SvelteKit SSR](/docs/ssr).
 
 ## Other package managers
 
@@ -39,6 +39,8 @@ yarn add @humanspeak/svelte-virtual-list
 
 ## Render your first virtual list
 
+Give the parent a height so the list has a viewport. The example below scrolls through 10,000 items inside a 320-pixel container.
+
 ```svelte
 <script lang="ts">
     import VirtualList from '@humanspeak/svelte-virtual-list'
@@ -46,11 +48,20 @@ yarn add @humanspeak/svelte-virtual-list
     const items = Array.from({ length: 10_000 }, (_, id) => ({ id }))
 </script>
 
-<VirtualList {items}>
-    {#snippet renderItem(item)}
-        <div>Item {item.id}</div>
-    {/snippet}
-</VirtualList>
+<div style="height: 320px">
+    <VirtualList {items}>
+        {#snippet renderItem(item)}
+            <div>Item {item.id}</div>
+        {/snippet}
+    </VirtualList>
+</div>
 ```
+
+## Which setup fits your list?
+
+- For wrapping text or images, use [automatic row measurement](/docs/variable-heights).
+- For paginated data, [load more rows as you scroll](/docs/infinite-scroll).
+- For a grid or custom scroll container, [compare TanStack Virtual](/compare/tanstack-virtual).
+- Moving from the original package? Check the [legacy Svelte virtual list comparison](/compare/sveltejs-svelte-virtual-list).
 
 Next, open the [basic list example](/examples/basic-list), explore the [props reference](/docs/api/props), check [keyboard & accessibility](/docs/accessibility) and [horizontal & responsive layouts](/docs/horizontal), or [compare virtualizers](/compare).

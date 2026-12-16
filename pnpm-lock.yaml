@@ -297,8 +297,8 @@ importers:
         specifier: ^5.3.0
         version: 5.3.0
       '@humanspeak/docs-kit':
-        specifier: github:humanspeak/docs-kit#2026.12.1
-        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/d674619116f0de6e321705bb811dc37a2375acc8(d47541f0d2783533e4815abce4dc196a)
+        specifier: github:humanspeak/docs-kit#26c53890e79a0158644187aac4efe71c70e7c1b6
+        version: https://codeload.github.com/humanspeak/docs-kit/tar.gz/26c53890e79a0158644187aac4efe71c70e7c1b6(d47541f0d2783533e4815abce4dc196a)
       '@humanspeak/svelte-markdown':
         specifier: ^1.8.7
         version: 1.8.7(shiki@4.4.3)(svelte@5.57.2(@typescript-eslint/types@8.67.0))
@@ -1028,8 +1028,8 @@ packages:
     resolution: {integrity: sha512-ZZ1w0aoQkwuUuC7Yf+7sdeaNfqQiiLcSRbfI08oAxqLtpXQr9AIVX7Ay7HLDuiLYAaFPu8oBYNq/QIi9URHJ3Q==}
     engines: {node: '>=18.18.0'}
 
-  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/d674619116f0de6e321705bb811dc37a2375acc8':
-    resolution: {gitHosted: true, integrity: sha512-KZryaROpUvK1ura5ULK3RAo7y5mKwB67VKklNpj66WSu25ttfHWW6THQx0FW2q2qO+y/4XrGYcbiEHzotpDqyw==, tarball: https://codeload.github.com/humanspeak/docs-kit/tar.gz/d674619116f0de6e321705bb811dc37a2375acc8}
+  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/26c53890e79a0158644187aac4efe71c70e7c1b6':
+    resolution: {gitHosted: true, integrity: sha512-IwMQ9WzCzK6zsSoUVopNeeb0qeHxVrGdbc/QiRYbRsMltdmx0TrYjMsjG5CtlSO0cqRnuiSC9SGPjaNzqyGhbQ==, tarball: https://codeload.github.com/humanspeak/docs-kit/tar.gz/26c53890e79a0158644187aac4efe71c70e7c1b6}
     version: 0.0.0
     peerDependencies:
       '@humanspeak/svelte-markdown': '>=1.0.0'
@@ -5058,7 +5058,7 @@ snapshots:
 
   '@humanfs/types@0.15.0': {}
 
-  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/d674619116f0de6e321705bb811dc37a2375acc8(d47541f0d2783533e4815abce4dc196a)':
+  '@humanspeak/docs-kit@https://codeload.github.com/humanspeak/docs-kit/tar.gz/26c53890e79a0158644187aac4efe71c70e7c1b6(d47541f0d2783533e4815abce4dc196a)':
     dependencies:
       '@humanspeak/svelte-markdown': 1.8.7(shiki@4.4.3)(svelte@5.57.2(@typescript-eslint/types@8.67.0))
       '@humanspeak/svelte-motion': 0.9.3(svelte@5.57.2(@typescript-eslint/types@8.67.0))

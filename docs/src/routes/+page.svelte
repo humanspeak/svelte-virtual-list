@@ -25,16 +25,17 @@
     if (seo) {
         seo.title = 'Svelte Virtual List - Dynamic virtual scrolling for Svelte 5'
         seo.description =
-            'A dependency-free virtual list component for Svelte 5 with dynamic height measurement, infinite loading, scroll methods, TypeScript, and SSR support.'
+            'A lightweight virtual list component for Svelte 5 with dynamic height measurement, infinite loading, scroll methods, TypeScript, and SSR support.'
         seo.ogTitle = 'Svelte Virtual List'
         seo.ogTagline = 'Dynamic virtual scrolling for Svelte 5.'
         seo.ogFeatures = ['Dynamic Heights', 'Infinite Loading', 'Scroll Methods', 'SSR Ready']
         seo.ogSlug = 'home'
     }
 
+    const dependencyCount = $derived(String(packageStats.dependencyCount ?? '—'))
     const PKG_NAME = $derived(packageStats.name)
     const PKG_VERSION = $derived(packageStats.version)
-    const TARBALL_KB = $derived(
+    const TARBALL_KIB = $derived(
         packageStats.tarballBytes !== null
             ? Math.round(packageStats.tarballBytes / 102.4) / 10
             : null
@@ -52,11 +53,11 @@
         { k: 'items', v: '10k+', n: 'smooth list demo', ac: true },
         {
             k: 'tarball',
-            v: TARBALL_KB !== null ? String(TARBALL_KB) : '-',
-            sup: TARBALL_KB !== null ? 'kB' : undefined,
+            v: TARBALL_KIB !== null ? String(TARBALL_KIB) : '-',
+            sup: TARBALL_KIB !== null ? 'KiB' : undefined,
             n: 'packed on npm'
         },
-        { k: 'runtime deps', v: '0', n: 'zero dependencies' },
+        { k: 'runtime deps', v: dependencyCount, n: 'direct npm dependencies' },
         { k: 'heights', v: 'auto', n: 'ResizeObserver measured', ac: true },
         { k: 'loading', v: 'built-in', n: 'threshold callback' },
         { k: 'licence', v: 'MIT', n: 'open source' }
@@ -84,7 +85,7 @@
             body: 'Import safely in SvelteKit routes and hydrate into a measured virtual viewport on the client.'
         },
         {
-            title: 'Zero Runtime Dependencies',
+            title: 'No Separate Virtualizer',
             body: 'A focused Svelte component package without a virtualizer core dependency or framework adapter layer.'
         }
     ]
@@ -329,9 +330,9 @@
                 <div><span class="k">version</span> · <span class="v">{PKG_VERSION}</span></div>
                 <div>
                     <span class="k">tarball</span> ·
-                    <span class="v">{TARBALL_KB !== null ? `${TARBALL_KB} kB gz` : '-'}</span>
+                    <span class="v">{TARBALL_KIB !== null ? `${TARBALL_KIB} KiB gz` : '-'}</span>
                 </div>
-                <div><span class="k">deps</span> · <span class="v">0</span></div>
+                <div><span class="k">deps</span> · <span class="v">{dependencyCount}</span></div>
                 <div><span class="k">licence</span> · <span class="v">MIT</span></div>
                 <hr />
                 <div><span class="k">items</span> · <span class="v">10,000+</span></div>
@@ -347,15 +348,15 @@
                     >
                 </h1>
                 <p class="sub">
-                    A dependency-free <b>virtual list component</b> for Svelte 5. Render large datasets
-                    with measured dynamic heights, infinite loading, typed snippets, imperative scrolling,
+                    A lightweight <b>virtual list component</b> for Svelte 5. Render large datasets with
+                    measured dynamic heights, infinite loading, typed snippets, imperative scrolling,
                     and SSR-friendly behavior.
                 </p>
                 <div class="cta-row">
-                    <a class="pri" href="/docs">get started ↗</a>
+                    <a class="pri" href="/docs/install">install Svelte Virtual List ↗</a>
                     <a href="/docs/api/props">api reference</a>
                     <a href="/examples">live virtual list examples</a>
-                    <a href="/compare">compare</a>
+                    <a href="/compare">compare virtualizers</a>
                     <a href="/blog">blog</a>
                     <MotionButton
                         class="inst"
@@ -419,7 +420,10 @@
                         <span class="v">basic-list.svelte</span></span
                     >
                     <span><span class="lbl">rows</span> <span class="v">10,000</span></span>
-                    <span><span class="lbl">deps</span> <span class="v">0</span></span>
+                    <span
+                        ><span class="lbl">deps</span>
+                        <span class="v">{dependencyCount}</span></span
+                    >
                     <span class="live">● LIVE</span>
                 </div>
                 <div class="grid">
@@ -581,7 +585,7 @@
                             <td class="y">yes</td>
                             <td class="y">yes</td>
                             <td class="y">yes</td>
-                            <td class="y">0</td>
+                            <td class="us">{dependencyCount}</td>
                             <td class="comp-read"><span class="comp-read-self">this row</span></td>
                         </tr>
                         {#each compareRows as row (row.slug)}
